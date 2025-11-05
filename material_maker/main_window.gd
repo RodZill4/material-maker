@@ -402,7 +402,8 @@ func load_recents() -> void:
 	if f != null:
 		var test_json_conv = JSON.new()
 		test_json_conv.parse(f.get_as_text())
-		recent_files = test_json_conv.get_data()
+		if test_json_conv.get_data():
+			recent_files = test_json_conv.get_data()
 
 func clear_recents() -> void:
 	recent_files.clear()
