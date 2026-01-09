@@ -156,6 +156,32 @@ corner_detail = 4
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_en6gw"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_08mel"]
+atlas = ExtResource("1_s43fy")
+region = Rect2(32, 176, 16, 16)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iyaen"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 4
+expand_margin_top = 38.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5k62t"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 4
+expand_margin_top = 38.0
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uwck0"]
 content_margin_left = 10.0
 content_margin_top = 8.0
@@ -317,10 +343,6 @@ bg_color = Color(0.1764706, 0.18039216, 0.19607843, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_agwde"]
 bg_color = Color(0.11764706, 0.10980392, 0.10980392, 1)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_08mel"]
-atlas = ExtResource("1_s43fy")
-region = Rect2(32, 176, 16, 16)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_asgc8"]
 border_width_left = 1
 border_width_top = 1
@@ -370,8 +392,7 @@ metadata/recolor = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8xpdb"]
 atlas = ExtResource("1_s43fy")
-region = Rect2(48, 208, 16, 16)
-metadata/recolor = true
+region = Rect2(32, 224, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5aawx"]
 atlas = ExtResource("1_s43fy")
@@ -668,6 +689,10 @@ region = Rect2(80, 0, 16, 16)
 atlas = ExtResource("1_s43fy")
 region = Rect2(32, 0, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_7vafw"]
+atlas = ExtResource("1_s43fy")
+region = Rect2(80, 240, 16, 16)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_e07v0"]
 atlas = ExtResource("1_s43fy")
 region = Rect2(112, 96, 16, 16)
@@ -930,6 +955,7 @@ corner_radius_top_left = 11
 corner_radius_top_right = 11
 corner_radius_bottom_right = 11
 corner_radius_bottom_left = 11
+corner_detail = 4
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pkv4t"]
 bg_color = Color(0.42352942, 0.42352942, 0.4627451, 1)
@@ -1207,13 +1233,12 @@ content_margin_right = 8.0
 content_margin_bottom = 8.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_08mel"]
-content_margin_left = 7.0
-content_margin_top = 5.0
-content_margin_right = 7.0
-content_margin_bottom = 5.0
-bg_color = Color(0.09411765, 0.09803922, 0.101960786, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 4
+expand_margin_top = 38.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ld0tj"]
 content_margin_left = 7.0
@@ -1293,7 +1318,7 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iyaen"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ovvp6"]
 bg_color = Color(0.21960784, 0.22352941, 0.24313726, 1)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
@@ -1307,7 +1332,7 @@ expand_margin_bottom = 4.0
 shadow_color = Color(0, 0, 0, 0.2)
 shadow_size = 8
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5k62t"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pfsii"]
 bg_color = Color(0.1764706, 0.18039216, 0.19607843, 1)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
@@ -1392,6 +1417,12 @@ GraphEdit/icons/zoom_reset = SubResource("AtlasTexture_cpts2")
 GraphEdit/styles/menu_panel = SubResource("StyleBoxFlat_pxlc8")
 GraphEdit/styles/panel = SubResource("StyleBoxEmpty_62l4s")
 GraphEdit/styles/panel_focus = SubResource("StyleBoxEmpty_en6gw")
+GraphFrame/colors/editor_placeholder_color = Color(1, 1, 1, 0.49019608)
+GraphFrame/colors/resizer_color = Color(1, 1, 1, 1)
+GraphFrame/fonts/title_font = ExtResource("2_5e0gw")
+GraphFrame/icons/resizer = SubResource("AtlasTexture_08mel")
+GraphFrame/styles/panel = SubResource("StyleBoxFlat_iyaen")
+GraphFrame/styles/panel_selected = SubResource("StyleBoxFlat_5k62t")
 GraphNode/colors/portpreview_color = Color(0.89059, 0.89059, 0.89059, 1)
 GraphNode/colors/title_color = Color(0.87451, 0.878431, 0.886275, 1)
 GraphNode/constants/portpreview_radius = 6
@@ -1501,6 +1532,7 @@ MM_Icons/icons/section_transform = SubResource("AtlasTexture_oea07")
 MM_Icons/icons/section_workflow = SubResource("AtlasTexture_a45we")
 MM_Icons/icons/select = SubResource("AtlasTexture_ck0hb")
 MM_Icons/icons/settings = SubResource("AtlasTexture_33srw")
+MM_Icons/icons/shrink = SubResource("AtlasTexture_7vafw")
 MM_Icons/icons/snapping = SubResource("AtlasTexture_e07v0")
 MM_Icons/icons/spline_link = SubResource("AtlasTexture_fs6qc")
 MM_Icons/icons/spline_progressive = SubResource("AtlasTexture_70aex")
@@ -1687,5 +1719,5 @@ VScrollBar/styles/grabber = SubResource("StyleBoxFlat_fs6qc")
 VScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_70aex")
 VScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_70aex")
 VScrollBar/styles/scroll = SubResource("StyleBoxFlat_w0re2")
-Window/styles/embedded_border = SubResource("StyleBoxFlat_iyaen")
-Window/styles/embedded_unfocused_border = SubResource("StyleBoxFlat_5k62t")
+Window/styles/embedded_border = SubResource("StyleBoxFlat_ovvp6")
+Window/styles/embedded_unfocused_border = SubResource("StyleBoxFlat_pfsii")

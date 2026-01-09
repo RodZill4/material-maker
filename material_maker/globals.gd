@@ -243,6 +243,3 @@ func ui_scale_factor() -> float:
 	if get_tree().root.gui_embed_subwindows:
 		return 1.0
 	return get_tree().root.content_scale_factor
-
-func is_custom_theme() -> bool:
-	return config.get_value("window", "theme") == "custom"
