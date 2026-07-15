@@ -44,7 +44,7 @@ keycode = 93
 [sub_resource type="Shortcut" id="Shortcut_7tisq"]
 events = [SubResource("InputEventKey_lbgjg")]
 
-[node name="ProjectsPanel" type="Control" unique_id=465748478]
+[node name="ProjectsPanel" type="Control" unique_id=235293066]
 custom_minimum_size = Vector2(100, 100)
 clip_contents = true
 layout_mode = 3
@@ -377,7 +377,7 @@ layout_mode = 2
 
 [node name="ThicknessLabel" type="Label" parent="MenuBar/HBox/MainGraphMenuBar/HBox/ViewMenu/ViewMenuPanel/VBoxContainer/VBoxContainer2/Thickness" unique_id=793957288]
 layout_mode = 2
-text = "Thickness"
+text = "Line Radius"
 
 [node name="LineThickness" parent="MenuBar/HBox/MainGraphMenuBar/HBox/ViewMenu/ViewMenuPanel/VBoxContainer/VBoxContainer2/Thickness" unique_id=169004674 instance=ExtResource("8_1w3oe")]
 unique_name_in_owner = true
