@@ -311,33 +311,32 @@ func sub_node_add_items(idx : int, filter_text : String, tree : String) -> int:
 	var color : Color = library_manager.get_section_color(tree.get_slice("/", 0))
 	color = color.lerp(get_theme_color("font_color", "Label"), 0.6)
 
+	var fz : FuzzySearch = FuzzySearch.new()
+	fz.max_misses = 0
+
+	# maximum number of sub-node matches per node
+	fz.max_results = mm_globals.get_config("sub_node_match_per_item")
+
+	var targets : PackedStringArray
+	var enum_id_map : Dictionary[String, int]
+
 	for op_id in node_ops.size():
-		var op : Dictionary = node_ops[op_id]
+		var op_name : String = node_ops[op_id].name
+		enum_id_map[tree + "/" + op_name] = op_id
+		targets.append(tree + "/" + op_name)
 
-		var include : bool = true
-		if filter_text:
-			include = (op.name.to_lower().begins_with(filter_text)
-					or filter_text in op.name.to_lower())
+	for matched in fz.search_all(filter_text, targets):
+		var matched_path : String = matched.target
+		var target_op_id : int = enum_id_map[matched_path]
 
-			if not include:
-				var has_op : bool = false
-				var has_tree : bool = false
-				for word in filter_text.split(" "):
-					if word in op.name.to_lower():
-						has_op = true
-					if word in tree.split("/")[-1].to_lower():
-						has_tree = true
-				include = has_op and has_tree
+		var node : Dictionary = base_item.duplicate(true)
+		node.item.parameters[op_str] = target_op_id
 
-			if include:
-				var node : Dictionary = base_item.duplicate(true)
-				node.item.parameters[op_str] = op_id
-
-				%List.add_item(tree + "/" + op.name, node.icon)
-				%List.set_item_metadata(idx, node)
-				%List.set_item_custom_fg_color(idx, color)
-				%List.set_item_tooltip_enabled(idx, false)
-				idx += 1
+		%List.add_item(matched_path + " " + str(matched.score), node.icon)
+		%List.set_item_metadata(idx, node)
+		%List.set_item_custom_fg_color(idx, color)
+		%List.set_item_tooltip_enabled(idx, false)
+		idx += 1
 
 	return idx
 
