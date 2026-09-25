@@ -5,7 +5,7 @@
 [node name="LoadFromWebsite" type="Window" unique_id=81371415]
 oversampling_override = 1.0
 title = "Load from website"
-position = Vector2i(0, -36)
+position = Vector2i(0, 36)
 exclusive = true
 script = ExtResource("1")
 
