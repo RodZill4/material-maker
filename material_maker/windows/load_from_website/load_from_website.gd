@@ -25,6 +25,7 @@ func _ready() -> void:
 		$ImageHTTPRequestPool.add_child(HTTPRequest.new())
 
 	DirAccess.open("user://").make_dir_recursive("user://website_cache")
+	mm_touch.set_mobile_control_height($VBoxContainer/Buttons)
 
 func _on_ItemList_item_activated(index) -> void:
 	if only_return_index:
@@ -177,3 +178,7 @@ func get_placeholder_icon(type : AssetID) -> Image:
 			return preload(icons % "environment.svg").get_image()
 		_:
 			return Image.new()
+
+func _on_item_list_gui_input(event : InputEvent) -> void:
+	if event is InputEventScreenDrag and event.index == 0:
+		item_list.get_v_scroll_bar().value -= event.relative.y
