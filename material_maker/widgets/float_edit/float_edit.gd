@@ -115,6 +115,8 @@ func set_value_from_expression_editor(v: String) -> void:
 		set_value(v, true)
 
 func _input(event : InputEvent) -> void:
+	if not is_visible_in_tree():
+		return
 	_handle_sensitivity_adjustment(event)
 	if not Rect2(Vector2(), size).has_point(get_local_mouse_position()):
 		return
