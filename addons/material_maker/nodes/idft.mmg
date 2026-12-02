@@ -1,0 +1,230 @@
+{
+	"connections": [
+		{
+			"from": "iterate_buffer_4",
+			"from_port": 1,
+			"to": "edge_detect_3",
+			"to_port": 0
+		},
+		{
+			"from": "edge_detect_3",
+			"from_port": 0,
+			"to": "iterate_buffer_4",
+			"to_port": 1
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "iterate_buffer_4",
+			"to_port": 0
+		},
+		{
+			"from": "iterate_buffer_4",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		}
+	],
+	"label": "Inverse DFT",
+	"longdesc": "",
+	"name": "idft",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "edge_detect_3",
+			"node_position": {
+				"x": 1356.630859375,
+				"y": -1039.47497558594
+			},
+			"parameters": {
+				"size": 10.0
+			},
+			"seed_int": 0,
+			"shader_model": {
+				"code": "",
+				"global": "",
+				"inputs": [
+					{
+						"default": "vec3(0.0)",
+						"function": true,
+						"label": "",
+						"longdesc": "The input image",
+						"name": "in",
+						"shortdesc": "Input",
+						"type": "rgba"
+					}
+				],
+				"instance": [
+					"vec4 $(name)_fct(vec2 uv) {",
+					"\tint N = int($size);",
+					"\tint n = int(floor(log2(float(N)) + 0.5));",
+					"\tint odd = n & 1;",
+					"\tint S = n / 2 + odd;",
+					"\tint k = $in.iteration - 1;",
+					"\tif (k >= 2 * S) {",
+					"\t\treturn $in(uv);",
+					"\t}",
+					"\tbool horizontal = k < S;",
+					"\tint s = horizontal ? k : k - S;",
+					"\tint R = (odd == 1 && s == 0) ? 2 : 4;",
+					"\tint Ns = (R == 2) ? 1 : (1 << (2 * s - odd));",
+					"\tivec2 pix = ivec2(floor(uv * float(N)));",
+					"\tint i = horizontal ? pix.x : pix.y;",
+					"\tint rem = i % (Ns * R);",
+					"\tint q  = rem / Ns;",
+					"\tint jj = rem % Ns;",
+					"\tint j  = (i / (Ns * R)) * Ns + jj;",
+					"\tfloat a = TAU * float(jj) / float(Ns * R); // signe inversé par rapport à la DFT",
+					"\tvec2 w1 = vec2(cos(a), sin(a));",
+					"\tvec2 wt = vec2(1.0, 0.0);",
+					"\tvec4 sum = vec4(0.0);",
+					"",
+					"\tfor (int t = 0; t < R; t++) {",
+					"\t\tint src = j + t * (N / R);",
+					"\t\tvec4 c;",
+					"\t\tif (horizontal) {",
+					"\t\t\tc = $in((vec2(float(src), float(pix.y)) + 0.5) / float(N));",
+					"\t\t} else {",
+					"\t\t\tc = $in((vec2(float(pix.x), float(src)) + 0.5) / float(N));",
+					"\t\t}",
+					"\t\tint m = (R == 4) ? ((q * t) & 3) : (2 * ((q * t) & 1));",
+					"\t\t// racine de l'unité conjuguée : exp(+i*pi/2*m)",
+					"\t\tvec2 r = vec2(float(m == 0) - float(m == 2), float(m == 1) - float(m == 3));",
+					"\t\tvec2 tw = vec2(wt.x * r.x - wt.y * r.y, wt.x * r.y + wt.y * r.x);",
+					"\t\tsum += vec4(",
+					"\t\t\tc.x * tw.x - c.y * tw.y, c.x * tw.y + c.y * tw.x,",
+					"\t\t\tc.z * tw.x - c.w * tw.y, c.z * tw.y + c.w * tw.x",
+					"\t\t);",
+					"\t\twt = vec2(wt.x * w1.x - wt.y * w1.y, wt.x * w1.y + wt.y * w1.x);",
+					"\t}",
+					"\tif (k == 2 * S - 1) {",
+					"\t\tsum *= 1.0 / float(N * N);",
+					"\t}",
+					"\treturn sum;",
+					"}"
+				],
+				"longdesc": "An edge detect filter that detects edges along all directions and draws them in white on a black background",
+				"name": "2d iDFT",
+				"outputs": [
+					{
+						"longdesc": "Shows the generated outlines",
+						"rgba": "$(name)_fct($uv)",
+						"shortdesc": "Output",
+						"type": "rgba"
+					}
+				],
+				"parameters": [
+					{
+						"default": 9.0,
+						"first": 4.0,
+						"label": "Size",
+						"last": 13.0,
+						"longdesc": "The resolution of the input image",
+						"name": "size",
+						"shortdesc": "Size",
+						"type": "size"
+					}
+				],
+				"shortdesc": "Edge Detect"
+			},
+			"type": "shader"
+		},
+		{
+			"name": "iterate_buffer_4",
+			"node_position": {
+				"x": 1337.09716796875,
+				"y": -1274.49145507813
+			},
+			"parameters": {
+				"autostop": false,
+				"f32": true,
+				"filter": false,
+				"iterations": 14.0,
+				"mipmap": false,
+				"shrink": false,
+				"size": 10.0
+			},
+			"seed": 29168.0,
+			"seed_locked": true,
+			"type": "iterate_buffer"
+		},
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": 837.09716796875,
+				"y": -1156.98315429688
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Frequency domain input of the inverse DFT.",
+					"name": "Input",
+					"shortdesc": "Input",
+					"type": "rgba"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 1657.630859375,
+				"y": -1156.98315429688
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Image domain output of the inverse DFT.",
+					"name": "Output",
+					"shortdesc": "Output",
+					"type": "rgba"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 1283.86401367188,
+				"y": -1406.49145507813
+			},
+			"parameters": {
+				"size": 10.0
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "",
+					"linked_widgets": [
+						{
+							"node": "iterate_buffer_4",
+							"widget": "size"
+						},
+						{
+							"node": "edge_detect_3",
+							"widget": "size"
+						}
+					],
+					"name": "size",
+					"type": "linked_control"
+				}
+			]
+		}
+	],
+	"parameters": {
+		"size": 10.0
+	},
+	"scroll_offset": {
+		"x": 1167.6640625,
+		"y": -1526.18481445313
+	},
+	"seed_int": 0,
+	"shortdesc": "",
+	"type": "graph"
+}
