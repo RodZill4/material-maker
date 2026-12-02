@@ -147,9 +147,10 @@ size_flags_vertical = 3
 [node name="TopBar" type="HBoxContainer" parent="VBoxContainer" unique_id=1671198557]
 layout_mode = 2
 
-[node name="Menu" type="HBoxContainer" parent="VBoxContainer/TopBar" unique_id=1359206080]
+[node name="Menu" type="MenuBar" parent="VBoxContainer/TopBar" unique_id=1501729077]
 layout_mode = 2
 size_flags_horizontal = 3
+flat = true
 
 [node name="Layout" type="HBoxContainer" parent="VBoxContainer" unique_id=1034731775]
 layout_mode = 2
