@@ -8,7 +8,6 @@ var _dispalay_cutout_margins : PackedInt32Array = PackedInt32Array([0, 0, 0, 0])
 
 var android_runtime : JNISingleton
 
-# workaround for godot issue #123454 for Android 16
 var last_go_back_request : int = 0
 
 const BUTTON_HEIGHT : int = 32
@@ -46,6 +45,7 @@ func _notification(what : int) -> void:
 		NOTIFICATION_APPLICATION_PAUSED:
 			mm_globals.config.save("user://mm_config.ini")
 		NOTIFICATION_WM_GO_BACK_REQUEST:
+			# workaround for godot issue #123454 on Android 16
 			if _get_android_version() >= 36:
 				if Time.get_ticks_msec() - last_go_back_request < 125:
 					return
@@ -130,7 +130,7 @@ func _inset(radius : int, y : int) -> int:
 func _get_corner_radius() -> PackedInt32Array:
 	# github.com/godotengine/godot-proposals/issues/14056#issuecomment-3816832522
 	var result : PackedInt32Array = PackedInt32Array([0, 0, 0, 0])
-	if not android_runtime:
+	if OS.has_feature("editor") or not android_runtime:
 		return result
 	var version : JavaClass = JavaClassWrapper.wrap("android.os.Build$VERSION")
 
