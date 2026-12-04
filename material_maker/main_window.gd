@@ -38,6 +38,7 @@ var brushes
 
 var current_mesh : Mesh = null
 
+var menu_bar : MMMenuManager.MenuBarGodot = null
 
 const FPS_LIMIT_MIN = 20
 const FPS_LIMIT_MAX = 500
@@ -268,13 +269,12 @@ func update_menus() -> void:
 
 func do_update_menus() -> void:
 	# Create menus
-	var menu_bar_class
-	if DisplayServer.has_feature(DisplayServer.FEATURE_GLOBAL_MENU):
-		menu_bar_class = mm_globals.menu_manager.MenuBarDisplayServer
-	else:
-		menu_bar_class = mm_globals.menu_manager.MenuBarGodot
-	var menu_bar = menu_bar_class.new($VBoxContainer/TopBar/Menu)
-	mm_globals.menu_manager.create_menus(MENU, self, menu_bar)
+	if menu_bar == null:
+		var has_global_menu : bool = DisplayServer.has_feature(DisplayServer.FEATURE_GLOBAL_MENU)
+		var prefer_global : bool = mm_globals.get_config("ui_prefer_global_menu")
+		menu_bar = MMMenuManager.MenuBarGodot.new($VBoxContainer/TopBar/Menu,
+			has_global_menu and prefer_global)
+	MMMenuManager.create_menus(MENU, self, menu_bar)
 	menu_update_requested = false
 
 func _exit_tree() -> void:
@@ -378,7 +378,7 @@ func set_current_mode(mode : String) -> void:
 
 # Menus
 
-func create_menu_load_recent(menu) -> void:
+func create_menu_load_recent(menu : MMMenuManager.MenuGodot) -> void:
 	menu.clear()
 	if recent_files.is_empty():
 		menu.add_item("No items found", 0)
@@ -549,7 +549,7 @@ func export_again() -> void:
 	var export_path : String = material_node.get_export_path(export_target)
 	export_material(export_path, export_target)
 
-func create_menu_export_material(menu : MMMenuManager.MenuBase, prefix : String = "",
+func create_menu_export_material(menu : MMMenuManager.MenuGodot, prefix : String = "",
 		export_profiles = null, add_quick_export : bool = true) -> void:
 	if prefix == "":
 		menu.clear()
@@ -577,7 +577,7 @@ func create_menu_export_material(menu : MMMenuManager.MenuBase, prefix : String 
 		else:
 			var submenu_name : String = p.left(slash_position)
 			if submenus.find(submenu_name) == -1:
-				var submenu : MMMenuManager.MenuBase = menu.add_submenu(submenu_name)
+				var submenu : MMMenuManager.MenuGodot = menu.add_submenu(submenu_name)
 				create_menu_export_material(submenu, p.left(slash_position+1), export_profiles, false)
 				submenus.append(submenu_name)
 	menu.connect_id_pressed(self._on_ExportMaterial_id_pressed)
@@ -634,7 +634,7 @@ func _on_ExportMaterial_id_pressed(id : int) -> void:
 		if files.size() > 0:
 			export_material(files[0], profile)
 
-func create_menu_set_theme(menu : MMMenuManager.MenuBase) -> void:
+func create_menu_set_theme(menu : MMMenuManager.MenuGodot) -> void:
 	menu.clear()
 	for t in ThemeUtils.THEMES:
 		menu.add_item(t)
@@ -667,7 +667,7 @@ func _on_SetTheme_id_pressed(id : int) -> void:
 	change_theme(theme_name)
 	mm_globals.config.set_value("window", "theme", theme_name)
 
-func create_menu_show_panels(menu : MMMenuManager.MenuBase) -> void:
+func create_menu_show_panels(menu : MMMenuManager.MenuGodot) -> void:
 	menu.clear()
 	var panels = layout.get_panel_list()
 	for i in range(panels.size()):
@@ -677,7 +677,7 @@ func create_menu_show_panels(menu : MMMenuManager.MenuBase) -> void:
 			menu.set_item_disabled(i, panels[i] in layout.HIDE_PANELS[current_mode])
 	menu.connect_id_pressed(self._on_ShowPanels_id_pressed)
 
-func create_menu_panels_preset(menu : MMMenuManager.MenuBase) -> void:
+func create_menu_panels_preset(menu : MMMenuManager.MenuGodot) -> void:
 	menu.clear()
 	menu.add_item("Save Preset", MENU_SAVE_PRESET)
 	menu.add_item("Manage Presets", MENU_MANAGE_PRESETS)
@@ -733,7 +733,7 @@ func _on_PanelsPreset_id_pressed(id : int) -> void:
 			$VBoxContainer/Layout/FlexibleLayout.init(layout.presets[id].preset)
 	update_menus()
 
-func create_menu_create(menu : MMMenuManager.MenuBase) -> void:
+func create_menu_create(menu : MMMenuManager.MenuGodot) -> void:
 	var gens = mm_loader.get_generator_list()
 	menu.clear()
 	for i in gens.size():
@@ -1151,7 +1151,7 @@ func make_selected_nodes_editable() -> void:
 				n.update_node()
 		mm_steam.unlock_achievement("ACH_TINKERER")
 
-func create_menu_add_to_library(menu : MMMenuManager.MenuBase, manager, function) -> void:
+func create_menu_add_to_library(menu : MMMenuManager.MenuGodot, manager, function) -> void:
 	menu.clear()
 	for i in manager.get_child_count():
 		var lib = manager.get_child(i)
@@ -1159,7 +1159,7 @@ func create_menu_add_to_library(menu : MMMenuManager.MenuBase, manager, function
 			menu.add_item(lib.library_name, i)
 	menu.connect_id_pressed(Callable(self, function))
 
-func create_menu_add_selection_to_library(menu : MMMenuManager.MenuBase) -> void:
+func create_menu_add_selection_to_library(menu : MMMenuManager.MenuGodot) -> void:
 	create_menu_add_to_library(menu, node_library_manager, "add_selection_to_library")
 
 func add_selection_to_library(index: int, should_ask_item_name: bool = true, update_thumbnail := true) -> void:
@@ -1195,7 +1195,7 @@ func add_selection_to_library(index: int, should_ask_item_name: bool = true, upd
 	node_library_manager.add_item_to_library(index, current_item_name, image, data)
 	mm_steam.unlock_achievement("ACH_KITBASHER")
 
-func create_menu_add_brush_to_library(menu : MMMenuManager.MenuBase) -> void:
+func create_menu_add_brush_to_library(menu : MMMenuManager.MenuGodot) -> void:
 	create_menu_add_to_library(menu, brush_library_manager, "add_brush_to_library")
 
 func add_brush_to_library(index) -> void:
@@ -1220,7 +1220,7 @@ func paint_project_settings():
 	add_child(dialog)
 	dialog.edit_settings(get_current_project())
 
-func create_menu_paint_environment(menu : MMMenuManager.MenuBase) -> void:
+func create_menu_paint_environment(menu : MMMenuManager.MenuGodot) -> void:
 	get_node("/root/MainWindow/EnvironmentManager").create_environment_menu(menu)
 	menu.connect_id_pressed(self._on_PaintEnvironment_id_pressed)
 
