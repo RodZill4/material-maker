@@ -35,11 +35,12 @@ func _on_about_to_popup() -> void:
 	#get_popup().min_size.x = size.x
 
 
-func _input(event:InputEvent) -> void:
+func _input(event : InputEvent) -> void:
+	if not is_visible_in_tree():
+		return
 	if is_visible_in_tree() and shortcut and shortcut.matches_event(event) and event.is_pressed():
 		roll()
 		accept_event()
-
 	if not Rect2(Vector2(), size).has_point(get_local_mouse_position()):
 		return
 	if event is InputEventKey and event.is_command_or_control_pressed() and event.pressed:
