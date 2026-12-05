@@ -36,7 +36,7 @@ on:
 env:
   GODOT_VERSION: 4.8
   GODOT_SUB: rc2
-  GODOT_DOWNLOAD_DIR: https://github.com/godotengine/godot-builds/releases/download/4.8-rc1
+  GODOT_DOWNLOAD_DIR: https://github.com/godotengine/godot-builds/releases/download/4.8-rc2
   EXPORT_NAME: material_maker
   MM_RELEASE: 1_8
   EXPORT_TARGET_SUFFIX: "${{ github.event.inputs.steam == 'true' && ' Steam' || '' }}"
