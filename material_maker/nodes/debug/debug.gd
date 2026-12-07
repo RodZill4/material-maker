@@ -2,6 +2,11 @@ extends MMGraphNodeBase
 
 func _ready():
 	super._ready()
+	update_node()
+
+func update_node() -> void:
+	close_button.visible = mm_globals.get_config(
+			MMGraphNodeGeneric.SETTINGS_NODE_CLOSE_BUTTON)
 
 func _on_Button_pressed() -> void:
 	print("debug")
