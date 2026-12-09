@@ -173,3 +173,4 @@ func _on_Export_pressed():
 
 func _on_VBox_minimum_size_changed():
 	size = $VBox.size+Vector2(4, 4)
+	$VBox/Settings.custom_minimum_size.x = $VBox/Images.size.x
