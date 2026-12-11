@@ -303,25 +303,6 @@ func _gui_input(event) -> void:
 					if get_nodes_under_mouse().is_empty():
 						quick_bar_shortcuts(event)
 
-			# macOS global menu does not support single-key accelerators
-			# and they also require Cmd/Ctrl to be present in them to work
-			# see https://github.com/godotengine/godot/issues/108622
-			# As a workaround the menu items are invoked here
-			if OS.get_name() == "macOS":
-				match scancode_with_modifiers:
-					KEY_C:
-						center_view()
-					KEY_MASK_ALT | KEY_S:
-						swap_node_inputs()
-					KEY_Q:
-						straighten_connections()
-					KEY_MASK_SHIFT | KEY_W:
-						align_top()
-					KEY_MASK_SHIFT | KEY_A:
-						align_start()
-					KEY_MASK_SHIFT | KEY_D:
-						align_end()
-
 		match event.get_keycode():
 			KEY_SHIFT, KEY_CTRL, KEY_ALT:
 				var found_tip : bool = false
@@ -703,7 +684,7 @@ func new_material(init_nodes = {nodes=[{name="Material", type="material",paramet
 		add_child(top_generator)
 		move_child(top_generator, 0)
 		update_view(top_generator)
-		center_view()
+		center_view.call_deferred()
 		set_save_path("")
 		set_need_save(false)
 
