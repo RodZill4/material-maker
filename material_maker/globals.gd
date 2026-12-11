@@ -71,6 +71,7 @@ const DEFAULT_CONFIG : Dictionary = {
 	ui_3d_preview_generated_mesh = true,
 	nearest_filter_reference = false,
 	sub_node_items = [],
+	sub_node_match_per_item = 5,
 }
 
 
