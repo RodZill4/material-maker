@@ -4,7 +4,6 @@ extends OptionButton
 
 func _ready() -> void:
 	get_popup().theme_type_variation = "MM_NodeOptionEditPopup"
-	get_popup().about_to_popup.connect(_on_about_to_popup)
 	get_popup().transparent_bg = true
 
 
@@ -23,17 +22,6 @@ func roll(roll_up:= false) -> void:
 		selected = wrap(selected+1, 0, item_count)
 
 	item_selected.emit(selected)
-
-
-func _on_about_to_popup() -> void:
-	# workaround for godot issue #116835
-	await get_tree().process_frame 
-	get_popup().size.x = 0
-
-	# This would look better I think,
-	# but doesn't make sense until gui_embed_subwindows is turned back on.
-	#get_popup().min_size.x = size.x
-
 
 func _input(event : InputEvent) -> void:
 	if not is_visible_in_tree():
