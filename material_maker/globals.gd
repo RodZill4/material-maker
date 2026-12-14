@@ -1,7 +1,11 @@
 extends Node
 
 
-var main_window
+var main_window : MainWindow
+
+## Emitted when user preferences update.
+@warning_ignore("unused_signal")
+signal config_updated
 
 var config : ConfigFile = ConfigFile.new()
 const DEFAULT_CONFIG : Dictionary = {
@@ -70,8 +74,8 @@ const DEFAULT_CONFIG : Dictionary = {
 	nearest_filter_reference = false,
 	sub_node_items = [],
 	ui_prefer_global_menu = true,
+	ui_library_sticky_items = 3,
 }
-
 
 func _enter_tree():
 	config.load("user://mm_config.ini")

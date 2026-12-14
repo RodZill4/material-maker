@@ -1,4 +1,4 @@
-
+class_name MainWindow
 extends Control
 
 var quitting : bool = false
@@ -145,6 +145,7 @@ func _ready() -> void:
 	if mm_globals.get_config("locale") == "":
 		mm_globals.set_config("locale", TranslationServer.get_locale())
 
+	mm_globals.config_updated.connect(on_config_changed)
 	on_config_changed()
 
 	# Set a minimum window size to prevent UI elements from collapsing on each other.
