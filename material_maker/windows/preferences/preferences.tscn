@@ -266,6 +266,28 @@ max_value = 2.0
 step = 0.01
 float_only = true
 
+[node name="Spacer7" type="Control" parent="HSplitContainer/PreferencesPanel/VBoxContainer/TabContainer/General/VBoxContainer" unique_id=838900208]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="GuiLibraryStickyLevel" type="HBoxContainer" parent="HSplitContainer/PreferencesPanel/VBoxContainer/TabContainer/General/VBoxContainer" unique_id=1104955467]
+layout_mode = 2
+
+[node name="LabelStickyLevel" type="Label" parent="HSplitContainer/PreferencesPanel/VBoxContainer/TabContainer/General/VBoxContainer/GuiLibraryStickyLevel" unique_id=1858702157]
+layout_mode = 2
+text = "Library sticky items"
+
+[node name="LibraryStickyLevel" parent="HSplitContainer/PreferencesPanel/VBoxContainer/TabContainer/General/VBoxContainer/GuiLibraryStickyLevel" unique_id=407254811 instance=ExtResource("3")]
+custom_minimum_size = Vector2(200, 24)
+layout_mode = 2
+size_flags_horizontal = 10
+tooltip_text = "Maximum number of library items allowed to stick to the top while scrolling."
+config_variable = "ui_library_sticky_items"
+value = 1.0
+max_value = 5.0
+step = 1.0
+float_only = true
+
 [node name="Spacer5" type="Control" parent="HSplitContainer/PreferencesPanel/VBoxContainer/TabContainer/General/VBoxContainer" unique_id=1191755573]
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2

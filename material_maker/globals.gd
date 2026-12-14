@@ -3,7 +3,11 @@ extends Node
 
 @onready var menu_manager = $MenuManager
 
-var main_window
+var main_window : MainWindow
+
+## Emitted when user preferences update.
+@warning_ignore("unused_signal")
+signal config_updated
 
 var config : ConfigFile = ConfigFile.new()
 const DEFAULT_CONFIG : Dictionary = {
@@ -71,8 +75,8 @@ const DEFAULT_CONFIG : Dictionary = {
 	ui_3d_preview_generated_mesh = true,
 	nearest_filter_reference = false,
 	sub_node_items = [],
+	ui_library_sticky_items = 3,
 }
-
 
 func _enter_tree():
 	config.load("user://mm_config.ini")

@@ -49,6 +49,8 @@ func _ready() -> void:
 	init_expanded_items()
 	update_tree()
 	update_theme()
+	update_sticky_item_count()
+	mm_globals.config_updated.connect(update_sticky_item_count)
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_THEME_CHANGED:
@@ -63,6 +65,10 @@ func _notification(what: int) -> void:
 func update_theme() -> void:
 	libraries_button.icon = get_theme_icon("settings", "MM_Icons")
 	library_manager.update_section_colors(ThemeUtils.is_classic_theme())
+
+func update_sticky_item_count() -> void:
+	var count : int = mm_globals.get_config("ui_library_sticky_items")
+	tree.add_theme_constant_override("scroll_max_sticky_items", count)
 
 func init_expanded_items() -> void:
 	var f = FileAccess.open("user://expanded_items.bin", FileAccess.READ)
