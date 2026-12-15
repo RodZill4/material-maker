@@ -102,23 +102,27 @@ const PATRONS2 = [
 
 func _ready() -> void:
 	content_scale_factor = mm_globals.ui_scale_factor()
-	min_size = Vector2(600, 500) * content_scale_factor
+	min_size = size * content_scale_factor
 	if Engine.is_editor_hint():
 		application_name_label.text = "Material Maker"
 	else:
 		application_name_label.text = ProjectSettings.get_setting("application/config/name")+" v"+ProjectSettings.get_setting("application/config/actual_release")
-	
+
 	if mm_steam.steam_api == null:
 		$HBoxContainer/MarginContainer/SocialNetworks/ItchIo.visible = true
 		$HBoxContainer/MarginContainer/SocialNetworks/Patreon.visible = true
-	
+
 	# Contributors list
 	var label : Label
 	for c in CONTRIBUTORS:
 		var name_control : Control
 		if c.has("name"):
 			label = Label.new()
+			label.add_theme_font_override("font",
+					preload("res://material_maker/theme/font_rubik/Rubik-416.ttf"))
+			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 			label.text = c.name
+			label.size_flags_horizontal = Control.SIZE_SHRINK_END
 			name_control = label
 		elif c.has("icon"):
 			var icon : TextureRect = TextureRect.new()
@@ -158,11 +162,10 @@ func _name_control_gui_input(event : InputEvent, url : String) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		open_url(url)
 
-
-func open_url(url) -> void:
+func open_url(url : String) -> void:
 	OS.shell_open(url)
 
-func _notification(what: int) -> void:
+func _notification(what : int) -> void:
 	match what:
 		NOTIFICATION_THEME_CHANGED:
 			var is_light_theme : bool = ThemeUtils.is_light_theme()
