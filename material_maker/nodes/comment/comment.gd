@@ -34,6 +34,7 @@ var generator : MMGenComment:
 		if mm_globals.get_config("auto_size_comment"):
 			resize_to_selection()
 		update_theme()
+		update_text_icon_color()
 		update_autoshrink_button_tooltip()
 
 var palette_colors : Array[Color] = [
@@ -198,12 +199,34 @@ func set_color(c : Color) -> void:
 	generator.color = c
 	tint_color = c
 	update_theme()
+	update_text_icon_color()
 	get_parent().send_changed_signal()
+
+func update_text_icon_color() -> void:
+	var tint : Color = tint_color
+	var is_light : bool = tint.get_luminance() >= 0.5
+	var c : Color = Color.BLACK if is_light else Color.WHITE
+	close_button.modulate = c
+	if not autoshrink_enabled:
+		autoshrink_button.modulate = c
+	else:
+		if is_light:
+			autoshrink_button.modulate = Color(1.0, 0.6, 0.749, 1.0)
+		else:
+			autoshrink_button.modulate = Color.HOT_PINK
+	begin_bulk_theme_override()
+	title_label.add_theme_color_override("font_color", c)
+	%Text.add_theme_color_override("font_placeholder_color", c)
+	%Text.add_theme_color_override("font_color", c)
+	%Text.add_theme_color_override("font_readonly_color", c)
+	add_theme_color_override("editor_placeholder_color", c)
+	add_theme_color_override("resizer_color", c)
+	end_bulk_theme_override()
 
 func update_theme() -> void:
 	var c : Color = generator.color
-	c.a = 0.5
 	tint_color = c
+	tint_color.a = 0.5
 	_on_theme_changed()
 
 func _on_ColorChooser_gui_input(event : InputEvent) -> void:
@@ -234,12 +257,13 @@ func _on_autoshrink_gui_input(event : InputEvent) -> void:
 		if event.shift_pressed:
 			autoshrink_enabled = not autoshrink_enabled
 			generator.autoshrink = autoshrink_enabled
-			_on_theme_changed()
+			update_text_icon_color()
 			update_autoshrink_button_tooltip()
 		else:
 			if autoshrink_enabled:
 				return
 			else:
+				# autoshrink once
 				autoshrink_enabled = true
 				autoshrink_enabled = false
 
@@ -257,20 +281,8 @@ func _on_position_offset_changed() -> void:
 func _on_theme_changed() -> void:
 	if not is_node_ready():
 		await ready
-	if autoshrink_enabled:
-		autoshrink_button.modulate = Color.HOT_PINK
-	elif ThemeUtils.is_light_theme():
-		autoshrink_button.modulate = Color.BLACK
-		close_button.modulate = Color.BLACK
-	else:
-		autoshrink_button.modulate = Color.WHITE
-		close_button.modulate = Color.WHITE
-	editor.add_theme_color_override("font_placeholder_color",
-			mm_globals.main_window.get_theme_color(
-			"editor_placeholder_color", "GraphFrame"))
-	title_label.add_theme_font_override("font",
-			mm_globals.main_window.get_theme_font(
-			"title_font", "GraphFrame"))
+	var tfont : Font = get_parent().get_theme_font("title_font", "GraphFrame")
+	title_label.add_theme_font_override("font", tfont)
 
 func _on_resize_request(_new_size : Vector2) -> void:
 	if is_resizing:
@@ -284,24 +296,6 @@ func _on_resize_end(new_size : Vector2) -> void:
 	redo_action = { type="resize_comment", node=generator.get_hier_name(), size=size }
 	get_parent().undoredo.add("Resize comment", [undo_action], [redo_action], true)
 	generator.size = new_size
-
-func _context_menu_about_to_popup(context_menu : PopupMenu) -> void:
-	context_menu.position = get_screen_transform() * get_local_mouse_position()
-
-func _on_title_edit_ready() -> void:
-	%TitleEdit.get_menu().about_to_popup.connect(
-			_context_menu_about_to_popup.bind(%TitleEdit.get_menu()))
-
-func _on_text_ready() -> void:
-	%Text.get_menu().about_to_popup.connect(
-			_context_menu_about_to_popup.bind(%Text.get_menu()))
-
-#func _notification(what: int) -> void:
-#	match what:
-#		NOTIFICATION_THEME_CHANGED:
-#			if ThemeUtils.is_classic_theme():
-#				%Text.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
-#				%Text.add_theme_stylebox_override("read_only", StyleBoxEmpty.new())
 
 func update_autoshrink_button_tooltip() -> void:
 	if autoshrink_enabled:
