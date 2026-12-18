@@ -1936,11 +1936,25 @@ func quick_bar_shortcuts(event : InputEventKey) -> void:
 	var library_manager : Node = get_node("/root/MainWindow/NodeLibraryManager")
 	var quick_button_key : String = "quick_button_%d" % [key_num]
 
-	#TODO fix framing with new GraphFrame
 	if mm_globals.config.has_section_key("library", quick_button_key):
 		var config : String = mm_globals.config.get_value("library", quick_button_key)
 		if config != "" and library_manager.get_item(config):
-			do_paste(library_manager.get_item(config).item)
+			if config == "Miscellaneous/Comment" and get_selected_nodes().size():
+				frame_nodes("")
+			else:
+				do_paste(library_manager.get_item(config).item)
+
+func frame_nodes(title : String = "Frame") -> void:
+	if get_selected_nodes().size():
+		undoredo.start_group()
+		var nodes : Array = await create_nodes({"type":"comment", "title": title})
+		if nodes.size():
+			# Avoid calling resize twice
+			if not mm_globals.get_config("auto_size_comment"):
+				nodes[0].resize_to_selection()
+			select_none()
+			nodes[0].selected = true
+		undoredo.end_group()
 
 func colorize_nodes() -> void:
 	var nodes : Array[GraphElement]
