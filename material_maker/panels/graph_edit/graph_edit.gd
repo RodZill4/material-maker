@@ -1023,14 +1023,12 @@ func do_paste(data) -> void:
 	var node_position = scroll_offset+0.5*size
 	if Rect2(Vector2(0, 0), size).has_point(get_local_mouse_position()):
 		node_position = offset_from_global_position(get_global_mouse_position())
-	var new_nodes = await create_nodes(data, node_position)
 	for c in get_children():
 		if c is GraphElement:
 			c.selected = false
+	var new_nodes = await create_nodes(data, node_position)
 	if new_nodes != null:
 		for c in new_nodes:
-			if c is MMGraphComment:
-				await get_tree().process_frame
 			c.selected = true
 
 		# Attach duplicated nodes to frames
@@ -1938,6 +1936,7 @@ func quick_bar_shortcuts(event : InputEventKey) -> void:
 	var library_manager : Node = get_node("/root/MainWindow/NodeLibraryManager")
 	var quick_button_key : String = "quick_button_%d" % [key_num]
 
+	#TODO fix framing with new GraphFrame
 	if mm_globals.config.has_section_key("library", quick_button_key):
 		var config : String = mm_globals.config.get_value("library", quick_button_key)
 		if config != "" and library_manager.get_item(config):
