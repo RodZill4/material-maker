@@ -76,7 +76,7 @@ signal preview_changed
 
 func _ready() -> void:
 	OS.low_processor_usage_mode = true
-	center_view()
+	center_view.call_deferred()
 	for t in range(41):
 		add_valid_connection_type(t, 42)
 		add_valid_connection_type(42, t)
@@ -703,7 +703,6 @@ func new_material(init_nodes = {nodes=[{name="Material", type="material",paramet
 		add_child(top_generator)
 		move_child(top_generator, 0)
 		update_view(top_generator)
-		center_view()
 		set_save_path("")
 		set_need_save(false)
 
