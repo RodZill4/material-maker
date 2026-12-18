@@ -76,7 +76,7 @@ signal preview_changed
 
 func _ready() -> void:
 	OS.low_processor_usage_mode = true
-	center_view()
+	center_view.call_deferred()
 	for t in range(41):
 		add_valid_connection_type(t, 42)
 		add_valid_connection_type(42, t)
@@ -152,7 +152,10 @@ func _input(event : InputEvent) -> void:
 						node.position_offset += step * snapping_distance
 						grab_accumulation[node.name] -= step * snapping_distance
 				else:
-					node.position_offset += event.relative / zoom
+					for n in get_attached_nodes_of_frame(node.name):
+						var gnode : GraphElement = get_node(NodePath(n))
+						gnode.position_offset += event.relative / zoom
+				node.position_offset += event.relative / zoom
 
 		elif (event is InputEventMouseButton
 				and event.button_index == MOUSE_BUTTON_LEFT):
@@ -321,7 +324,8 @@ func _gui_input(event) -> void:
 						align_start()
 					KEY_MASK_SHIFT | KEY_D:
 						align_end()
-
+					KEY_D:
+						detach_selected_nodes()
 		match event.get_keycode():
 			KEY_SHIFT, KEY_CTRL, KEY_ALT:
 				var found_tip : bool = false
@@ -703,7 +707,6 @@ func new_material(init_nodes = {nodes=[{name="Material", type="material",paramet
 		add_child(top_generator)
 		move_child(top_generator, 0)
 		update_view(top_generator)
-		center_view()
 		set_save_path("")
 		set_need_save(false)
 
@@ -1020,15 +1023,35 @@ func do_paste(data) -> void:
 	var node_position = scroll_offset+0.5*size
 	if Rect2(Vector2(0, 0), size).has_point(get_local_mouse_position()):
 		node_position = offset_from_global_position(get_global_mouse_position())
-	var new_nodes = await create_nodes(data, node_position)
 	for c in get_children():
 		if c is GraphElement:
 			c.selected = false
+	var new_nodes = await create_nodes(data, node_position)
 	if new_nodes != null:
 		for c in new_nodes:
-			if c is MMGraphComment:
-				await get_tree().process_frame
 			c.selected = true
+
+		# Attach duplicated nodes to frames
+		if data.has("nodes"):
+			var i : int = 0
+			var dupe_map : Dictionary[String, String]
+			for n in data.nodes.map(func(d): return d.name):
+				dupe_map["node_"+n] = ""
+
+			for c in new_nodes:
+				dupe_map[dupe_map.keys()[i]] = c.name
+				i += 1
+
+			for old_node in dupe_map.keys():
+				if get_node(old_node) is MMGraphComment:
+					var new_frame : String = dupe_map[old_node]
+					get_node(new_frame).generator.attached.clear()
+					for attached_node in get_attached_nodes_of_frame(old_node):
+						if dupe_map.has(attached_node):
+							if dupe_map[attached_node] == "":
+								continue
+							attach_graph_element_to_frame(dupe_map[attached_node], new_frame)
+							get_node(new_frame).generator.attached.append(dupe_map[attached_node])
 
 func paste() -> void:
 	var data : String = DisplayServer.clipboard_get().strip_edges()
@@ -1166,13 +1189,7 @@ func highlight_connections() -> void:
 	highlighting_connections = false
 
 func _on_GraphEdit_node_selected(node : GraphElement) -> void:
-	if node is MMGraphComment:
-		#print("Selecting enclosed nodes...")
-		for c in get_children():
-			if (c is GraphNode or c is MMGraphCommentLine) and c != node:
-				if node.get_rect().encloses(c.get_rect()):
-					c.selected = true
-	elif node is MMGraphCommentLine:
+	if node is MMGraphCommentLine or node is MMGraphComment:
 		pass
 	else:
 		highlight_connections()
@@ -1405,6 +1422,17 @@ func undoredo_command(command : Dictionary) -> void:
 						node.update_node()
 					elif node is MMGraphPortal:
 						node.queue_redraw()
+		"comment_attach_node":
+			var parent_generator = get_node_from_hier_name(command.parent)
+			if parent_generator == generator:
+				for node in command.nodes:
+					if command.frame:
+						do_attach_node(node, command.frame)
+		"comment_detach_node":
+			var parent_generator = get_node_from_hier_name(command.parent)
+			if parent_generator == generator:
+				for node in command.nodes:
+					do_detach_node(NodePath(node))
 		_:
 			print("Unknown undo/redo command:")
 			print(command)
@@ -1911,7 +1939,22 @@ func quick_bar_shortcuts(event : InputEventKey) -> void:
 	if mm_globals.config.has_section_key("library", quick_button_key):
 		var config : String = mm_globals.config.get_value("library", quick_button_key)
 		if config != "" and library_manager.get_item(config):
-			do_paste(library_manager.get_item(config).item)
+			if config == "Miscellaneous/Comment" and get_selected_nodes().size():
+				frame_nodes("")
+			else:
+				do_paste(library_manager.get_item(config).item)
+
+func frame_nodes(title : String = "Frame") -> void:
+	if get_selected_nodes().size():
+		undoredo.start_group()
+		var nodes : Array = await create_nodes({"type":"comment", "title": title})
+		if nodes.size():
+			# Avoid calling resize twice
+			if not mm_globals.get_config("auto_size_comment"):
+				nodes[0].resize_to_selection()
+			select_none()
+			nodes[0].selected = true
+		undoredo.end_group()
 
 func colorize_nodes() -> void:
 	var nodes : Array[GraphElement]
@@ -2090,3 +2133,36 @@ func straighten_connections() -> void:
 				var to_pos_y = to_node.get_input_port_position(conn.to_port).y + to_node.position_offset.y
 				var y_diff = to_pos_y - from_pos_y
 				to_node.position_offset.y -= y_diff
+
+func _on_graph_elements_linked_to_frame_request(elements : Array, frame : StringName) -> void:
+	for el in elements:
+		do_attach_node(el, frame)
+	var undo_actions : Dictionary = { type="comment_detach_node", parent=generator.get_hier_name(), nodes=elements }
+	var redo_actions : Dictionary = { type="comment_attach_node", parent=generator.get_hier_name(), nodes=elements, frame=frame}
+	undoredo.add("Comment attached nodes", [undo_actions], [redo_actions])
+
+func detach_selected_nodes() -> void:
+	if get_selected_nodes().is_empty():
+		return
+	undoredo.start_group()
+	for node in get_selected_nodes():
+		var detached_from : MMGraphComment = get_element_frame(node.name)
+		if detached_from:
+			var undo_actions : Array[Dictionary] = [{ type="comment_attach_node", parent=generator.get_hier_name(), nodes=[node.name], frame=detached_from.name}]
+			var redo_actions : Array[Dictionary] = [{ type="comment_detach_node", parent=generator.get_hier_name(), nodes=[node.name] }]
+			undoredo.add("Comment detached nodes", undo_actions, redo_actions)
+		do_detach_node(node.name)
+	undoredo.end_group()
+
+func do_attach_node(element : String, frame : String) -> void:
+	attach_graph_element_to_frame(element, frame)
+	get_node(NodePath(frame)).generator.attached.append(element)
+
+func do_detach_node(element : String) -> void:
+	var frame : MMGraphComment = get_element_frame(element)
+	if frame != null:
+		frame.generator.attached.erase(element)
+		detach_graph_element_from_frame(element)
+
+func _on_frame_rect_changed(frame : GraphFrame, new_rect : Rect2) -> void:
+	frame.generator.size = new_rect.size
