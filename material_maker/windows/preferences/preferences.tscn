@@ -664,6 +664,26 @@ options = PackedStringArray("Filter/Math", "Filter/Math/Vec3", "Filter/Blend", "
 button_name = "Edit List (#)"
 metadata/_custom_type_script = "uid://kac4whp71a8"
 
+[node name="SubNodeMatchMax" type="HBoxContainer" parent="HSplitContainer/PreferencesPanel/VBoxContainer/TabContainer/Graph/VBoxContainer" unique_id=1865904462]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HSplitContainer/PreferencesPanel/VBoxContainer/TabContainer/Graph/VBoxContainer/SubNodeMatchMax" unique_id=2094403479]
+layout_mode = 2
+mouse_filter = 1
+text = "Sub-node search results"
+
+[node name="SubNodeMatchMaxItems" parent="HSplitContainer/PreferencesPanel/VBoxContainer/TabContainer/Graph/VBoxContainer/SubNodeMatchMax" unique_id=1325515518 instance=ExtResource("3")]
+custom_minimum_size = Vector2(200, 24)
+layout_mode = 2
+size_flags_horizontal = 10
+tooltip_text = "Maximum number of sub-node matches to display in the add node popup for a given search (per enabled item)."
+config_variable = "sub_node_match_per_item"
+value = 5.0
+min_value = 1.0
+max_value = 100.0
+step = 1.0
+float_only = true
+
 [node name="Export" type="ScrollContainer" parent="HSplitContainer/PreferencesPanel/VBoxContainer/TabContainer" unique_id=848471352]
 visible = false
 layout_mode = 2
