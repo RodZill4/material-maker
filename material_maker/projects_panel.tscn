@@ -138,6 +138,7 @@ clip_contents = false
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
+offset_bottom = 83.0
 grow_horizontal = 2
 mouse_filter = 2
 theme_type_variation = &"MM_PanelMenuBackground"
