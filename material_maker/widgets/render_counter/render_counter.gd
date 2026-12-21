@@ -17,6 +17,7 @@ const ITEM_AUTO : int                       = 1000
 const ITEM_RENDER_ENABLED : int             = 1001
 const ITEM_MATERIAL_STATS : int             = 1002
 const ITEM_TRIGGER_DEPENDENCY_MANAGER : int = 1003
+const ITEM_FORCE_MATERIAL_RELOAD : int      = 1004
 
 
 func _ready() -> void:
@@ -46,6 +47,8 @@ func _ready() -> void:
 		var item_buffer_size : int = 32 << i
 		buffers_menu.add_radio_check_item("%dx%d" % [ item_buffer_size, item_buffer_size ], item_buffer_size)
 	buffers_menu.set_item_checked(buffers_menu.get_item_index(0), true)
+	menu.add_separator()
+	menu.add_item("Force material reload", ITEM_FORCE_MATERIAL_RELOAD)
 	if OS.is_debug_build():
 		menu.add_separator()
 		menu.add_item("Material stats", ITEM_MATERIAL_STATS)
@@ -111,8 +114,8 @@ func set_max_renderers(max_renderers : int):
 	mm_renderer.set_max_renderers(max_renderers)
 	renderers_menu.set_item_checked(renderers_menu.get_item_index(mm_renderer.max_renderers), true)
 
-func _on_PopupMenu_id_pressed(id):
-	var index = menu.get_item_index(id)
+func _on_PopupMenu_id_pressed(id : int) -> void:
+	var index : int = menu.get_item_index(id)
 	match id:
 		ITEM_AUTO:
 			auto = ! menu.is_item_checked(index)
@@ -127,6 +130,11 @@ func _on_PopupMenu_id_pressed(id):
 			mm_deps.print_stats()
 		ITEM_TRIGGER_DEPENDENCY_MANAGER:
 			mm_deps.update()
+		ITEM_FORCE_MATERIAL_RELOAD:
+			mm_deps.reset_stats = true
+			for buffer in mm_deps.buffers:
+				mm_deps.buffer_invalidate(buffer)
+			mm_deps.update.call_deferred()
 
 func count_buffers(generator) -> int:
 	var buffers = 0
