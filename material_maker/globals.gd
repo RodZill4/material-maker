@@ -1,8 +1,6 @@
 extends Node
 
 
-@onready var menu_manager = $MenuManager
-
 var main_window
 
 var config : ConfigFile = ConfigFile.new()
@@ -71,6 +69,7 @@ const DEFAULT_CONFIG : Dictionary = {
 	ui_3d_preview_generated_mesh = true,
 	nearest_filter_reference = false,
 	sub_node_items = [],
+	ui_prefer_global_menu = true,
 }
 
 
