@@ -7,15 +7,13 @@ func _ready():
 func update_node() -> void:
 	close_button.visible = mm_globals.get_config(
 			MMGraphNodeGeneric.SETTINGS_NODE_CLOSE_BUTTON)
+	var slot_color : Color = mm_io_types.types["rgba"].color
+	var slot_type : int = mm_io_types.types["rgba"].slot_type
+	set_slot(0, true, slot_type, slot_color, false, slot_type, slot_color)
 
 func set_generator(g : MMGenBase) -> void:
 	super.set_generator(g)
 	update_node()
-
-func update_node() -> void:
-	var slot_color : Color = mm_io_types.types["rgba"].color
-	var slot_type : int = mm_io_types.types["rgba"].slot_type
-	set_slot(0, true, slot_type, slot_color, false, slot_type, slot_color)
 
 func _draw_port(_slot_index : int, pos : Vector2i, _left : bool, color : Color) -> void:
 	draw_texture(MMGraphNodeBase.port_tex, pos - Vector2i(5, 5), color)
