@@ -44,7 +44,7 @@ env:
 
 jobs:
   export_windows_linux:
-    name: Export Windows and Linux 🗔
+    name: Export Windows and Linux 🪟🐧
     runs-on: ubuntu-latest
     steps:
       - name: Checkout 🛎️
@@ -66,7 +66,7 @@ jobs:
         uses: ammaraskar/sphinx-action@master
         with:
           docs-folder: "material_maker/doc"
-      - name: Windows Build 🗔
+      - name: Windows Build 🪟
         run: |
           ./Godot_v${GODOT_VERSION}-${GODOT_SUB}_linux.x86_64 --headless -v --export-release "Windows${EXPORT_TARGET_SUFFIX}" ./build/${EXPORT_NAME}_${MM_RELEASE}_windows/$EXPORT_NAME.exe
       - name: Linux Build 🐧
