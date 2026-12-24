@@ -8,6 +8,15 @@ func _on_ready() -> void:
 	content_scale_factor = mm_globals.ui_scale_factor()
 	min_size = Vector2(500 ,500) * content_scale_factor
 
+func update_theme() -> void:
+	var c : CodeEdit = $VBoxContainer/Code
+	c.add_theme_stylebox_override("read_only", c.get_theme_stylebox("normal"))
+	c.add_theme_color_override("font_readonly_color",  c.get_theme_color("font_color"))
+
+func _notification(what : int) -> void:
+	if what == NOTIFICATION_THEME_CHANGED:
+		update_theme.call_deferred()
+
 func show_code(s) -> void:
 	src_code = s
 	_on_ShaderType_item_selected(0)
