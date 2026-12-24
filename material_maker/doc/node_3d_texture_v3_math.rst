@@ -10,7 +10,7 @@ Inputs
 ++++++
 
 The **Vec3 Math** node accepts two 3D texture inputs. Those inputs are optional, and when
-left unconnected, the corresponding parameter value is used
+left unconnected, the corresponding parameter value is used.
 
 Outputs
 +++++++
