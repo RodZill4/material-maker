@@ -70,6 +70,7 @@ const DEFAULT_CONFIG : Dictionary = {
 	nearest_filter_reference = false,
 	sub_node_items = [],
 	ui_prefer_global_menu = true,
+	sub_node_match_per_item = 5,
 }
 
 
