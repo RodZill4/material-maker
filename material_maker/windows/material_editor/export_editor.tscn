@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bp8x8ej3d6k4e" path="res://material_maker/windows/material_editor/export_editor.gd" id="2"]
 [ext_resource type="PackedScene" uid="uid://lt2wnsnw4af6" path="res://material_maker/windows/material_editor/expression_line_edit.tscn" id="3"]
 [ext_resource type="Texture2D" uid="uid://cvorvnes6fiq7" path="res://material_maker/icons/icons.svg" id="3_ko8a7"]
+[ext_resource type="FontFile" uid="uid://c4vhxy5kgdp8s" path="res://material_maker/fonts/hack.ttf" id="4_ko8a7"]
 
 [sub_resource type="AtlasTexture" id="2"]
 atlas = ExtResource("3_ko8a7")
@@ -200,6 +201,8 @@ custom_minimum_size = Vector2(100, 200)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("4_ko8a7")
+theme_override_font_sizes/font_size = 12
 mouse_default_cursor_shape = 0
 
 [node name="Custom Script" type="TextEdit" parent="MarginContainer/VBoxContainer/TabBar"]
@@ -209,6 +212,8 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 mouse_default_cursor_shape = 0
+theme_override_fonts/font = ExtResource("4_ko8a7")
+theme_override_font_sizes/font_size = 12
 metadata/_tab_index = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
