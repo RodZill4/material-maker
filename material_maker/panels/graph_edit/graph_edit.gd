@@ -50,8 +50,9 @@ var locked_preview : Array = [ null, null ]
 @onready var undoredo = $UndoRedo
 var undoredo_move_node_selection_changed : bool = true
 
-enum ConnectionStyle {DIRECT, BEZIER, ROUNDED, MANHATTAN, DIAGONAL}
+enum ConnectionStyle { DIRECT, BEZIER, ROUNDED, MANHATTAN, DIAGONAL }
 var connection_line_style : int = ConnectionStyle.BEZIER
+var connection_lines_offset : float
 
 @onready var drag_cut_cursor = preload("res://material_maker/icons/knife.png")
 var connections_to_cut : Array[Dictionary]
@@ -1717,19 +1718,16 @@ func add_reroute_to_output(node : MMGraphNodeMinimal, port_index : int) -> void:
 	undoredo_create_step("Reroute output", generator.get_hier_name(), prev, next)
 
 func _get_connection_line(from : Vector2, to : Vector2) -> PackedVector2Array:
-	var off : float = 15.0 * connection_lines_curvature * 0.5 * zoom
+	var off : float = 15.0 * connection_lines_offset * 0.5 * zoom
 	var points : PackedVector2Array = PackedVector2Array()
 	var mid : Vector2 = (from + to) * 0.5
 	match connection_line_style:
 		ConnectionStyle.DIRECT:
-			if to.x > from.x:
-				off += (to.x - from.x) * 0.1
 			var ma : Vector2 = Vector2(maxf(mid.x, from.x + off), mid.y)
 			var mb : Vector2 = Vector2(minf(mid.x, to.x - off), mid.y)
 			var f1 : Vector2 = Vector2(from.x + off, from.y)
 			var t1 : Vector2 = Vector2(to.x - off, to.y)
-			points.append_array([from, f1, (f1 + ma) * 0.5, (t1 + mb) * 0.5, t1, to])
-			return points
+			return PackedVector2Array([from, f1, (f1 + ma) * 0.5, (t1 + mb) * 0.5, t1, to])
 
 		ConnectionStyle.BEZIER:
 		# default behavior, adapted from:
@@ -1751,19 +1749,25 @@ func _get_connection_line(from : Vector2, to : Vector2) -> PackedVector2Array:
 				return curve.tessellate(1)
 
 		ConnectionStyle.MANHATTAN:
-			if absf(from.x - to.x) < 0.5 or absf(from.y - to.y) < 0.5:
+			if absf(from.y - to.y) < 0.5:
 				return PackedVector2Array([from, to])
 			var ma : Vector2 = Vector2(maxf(mid.x, from.x + off), mid.y)
 			var mb : Vector2 = Vector2(minf(mid.x, to.x - off), mid.y)
 			var f1 : Vector2 = Vector2(maxf(mid.x, from.x + off), from.y)
 			var t1 : Vector2 = Vector2(mb.x, to.y)
-			points.append_array([from, f1, ma, mb, t1, to])
-			return points
+			return PackedVector2Array([from, f1, ma, mb, t1, to])
 
 		ConnectionStyle.ROUNDED:
-			if absf(from.x - to.x) < 0.5 or absf(from.y - to.y) < 0.5:
-				return PackedVector2Array([from,to])
+			if absf(from.y - to.y) < 0.5:
+				return PackedVector2Array([from, to])
 			var mb : Vector2 = mid
+
+			var start : Vector2 = from
+			var end : Vector2 = to
+			from.x += off
+			to.x -= off
+
+			points.append(start)
 			points.append(from)
 
 			const pts : float = 12.0 # corner arc resolution
@@ -1801,7 +1805,7 @@ func _get_connection_line(from : Vector2, to : Vector2) -> PackedVector2Array:
 				points.append(mb)
 
 				if from.y < to.y:
-					var t1 := Vector2(points[points.size() - 1].x, mb.y)
+					var t1 : Vector2 = Vector2(points[points.size() - 1].x, mb.y)
 					for i : float in range(pts):
 						var x : float = lerpf(t1.x, t1.x - r, i/pts)
 						var y : float = lerpf(t1.y, t1.y + r, i/pts)
@@ -1841,6 +1845,7 @@ func _get_connection_line(from : Vector2, to : Vector2) -> PackedVector2Array:
 						var y : float = lerpf(t6.y, t6.y - r, i/pts)
 						points.append(Vector2(t6.x, y).lerp(Vector2(x , t6.y - r), i/pts))
 			points.append(to)
+			points.append(end)
 			return points
 
 		ConnectionStyle.DIAGONAL:
