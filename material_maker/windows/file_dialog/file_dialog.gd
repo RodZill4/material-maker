@@ -93,18 +93,9 @@ func select_files() -> Array:
 	queue_free()
 	return result
 
-func _on_child_entered_tree(node: Node) -> void:
+func _on_child_entered_tree(node : Node) -> void:
 	if node is ConfirmationDialog or node is AcceptDialog:
 		node.content_scale_factor = mm_globals.ui_scale_factor()
-		var min_size_scale = Vector2(0,0)
-		match node.title:
-			"Alert!":
-				min_size_scale = Vector2(300,60)
-			"Create Folder":
-				min_size_scale = Vector2(200,100)
-			"Please Confirm...":
-				min_size_scale = Vector2(430,100)
-		node.min_size = min_size_scale * node.content_scale_factor
 
 func _notification(what : int) -> void:
 	if what == NOTIFICATION_THEME_CHANGED and ThemeUtils.is_custom_theme():

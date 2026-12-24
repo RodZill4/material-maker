@@ -123,8 +123,6 @@ func _on_Tabs_tab_changed(tab) -> void:
 	current_tab = tab
 
 func _on_Projects_resized() -> void:
-	$TabBar.anchor_left = 0
-	$TabBar.anchor_right = 0
 	$TabBar.anchor_top = 0
 	$TabBar.anchor_bottom = 0
 	$TabBar.size.x = size.x
