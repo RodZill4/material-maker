@@ -1,5 +1,7 @@
 extends Node
 
+@warning_ignore("unused_signal")
+signal config_changed
 
 var main_window
 
@@ -70,6 +72,10 @@ const DEFAULT_CONFIG : Dictionary = {
 	nearest_filter_reference = false,
 	sub_node_items = [],
 	ui_prefer_global_menu = true,
+	ui_use_system_font = false,
+	ui_font_size = 16,
+	ui_code_font_size = 12,
+	ui_font_enable_msdf = true,
 }
 
 
