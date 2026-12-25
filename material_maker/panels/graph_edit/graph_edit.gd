@@ -144,7 +144,14 @@ func process_port_click(pressed : bool):
 						return
 
 func _input(event : InputEvent) -> void:
-	if OS.get_name() == "Android":
+	if OS.get_name() == "iOS":
+		if event is InputEventPanGesture:
+			if get_global_rect().has_point(event.position):
+				if is_dragging_connection:
+					force_connection_drag_end()
+				scroll_offset -= event.delta / get_window().content_scale_factor
+				accept_event()
+	elif OS.get_name() == "Android":
 		if event.get("position") and get_rect().has_point(
 				make_input_local(event).position):
 			if event is InputEventPanGesture:
