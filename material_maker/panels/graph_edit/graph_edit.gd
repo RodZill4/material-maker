@@ -371,15 +371,15 @@ func _gui_input(event : InputEvent) -> void:
 			if mm_touch.last_touch_duration_msec < 150:
 				cut_drag_finished.emit()
 				valid_drag_cut_entry = false
+				if event.index == 1:
+					mm_globals.main_window.edit_undo()
+				elif event.index == 2:
+					mm_globals.main_window.edit_redo()
+				elif event.index == 3:
+					mm_globals.main_window.toggle_side_panels()
 			elif valid_drag_cut_entry and event.index == 0:
 				do_cut_drag()
 				valid_drag_cut_entry = false
-			if event.index == 1:
-				mm_globals.main_window.edit_undo()
-			elif event.index == 2:
-				mm_globals.main_window.edit_redo()
-			elif event.index == 3:
-				mm_globals.main_window.toggle_side_panels()
 	elif event is InputEventScreenDrag and event.index == 0 and valid_drag_cut_entry:
 		# actions menu knife gesture
 		if is_dragging_connection:
