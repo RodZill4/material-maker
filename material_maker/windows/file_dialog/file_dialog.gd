@@ -26,6 +26,8 @@ func _fix_context_menu() -> void:
 func _ready() -> void:
 	if OS.get_name() == "Android":
 		OS.request_permissions()
+	elif OS.get_name() == "iOS":
+		access = FileDialog.ACCESS_USERDATA
 
 	mm_touch.set_mobile_control_height(get_child(-1, true))
 
