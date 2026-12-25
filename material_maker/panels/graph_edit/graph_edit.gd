@@ -95,9 +95,10 @@ func _ready() -> void:
 		$GraphUI/ButtonReroll.hide()
 		$GraphUI/ButtonShowTree.hide()
 
+	mm_touch.long_presed.connect(touch_long_pressed)
+
 func _exit_tree():
 	remove_crash_recovery_file()
-
 
 func get_project_type() -> String:
 	return "material"
@@ -378,7 +379,7 @@ func _gui_input(event : InputEvent) -> void:
 			if mm_touch.last_touch_duration_msec < 150:
 				cut_drag_finished.emit()
 				valid_drag_cut_entry = false
-			if mm_touch.last_touch_duration_msec < 80:
+			if mm_touch.last_touch_duration_msec < 70:
 				if event.index == 1:
 					mm_globals.main_window.edit_undo()
 				elif event.index == 2:
@@ -2126,3 +2127,9 @@ func do_cut_drag() -> void:
 	conns.clear()
 	queue_redraw()
 	cut_drag_finished.emit()
+
+func touch_long_pressed(pos : Vector2) -> void:
+	var node_selcted : Array = get_selected_nodes()
+	if not node_selcted.size() and get_global_rect().has_point(pos):
+		node_popup.position = pos
+		node_popup.show_popup()

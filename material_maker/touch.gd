@@ -13,19 +13,16 @@ var last_go_back_request : int = 0
 const BUTTON_HEIGHT : int = 32
 const SETTING_TOUCH_OPTIMIZATION : String = "touch_optimization"
 
+const LONG_PRESS_MOVEMENT_THRESHOLD : float = 2.0
+const LONG_PRESS_DURATION : float = 0.35
+
 ## Emitted when back button is pressed on Android.
 signal back_pressed()
 
-func _ready() -> void:
-	if not DisplayServer.is_touchscreen_available():
-		set_process_input(false)
-	else:
-		if OS.get_name() == "Android":
-			android_runtime = Engine.get_singleton("AndroidRuntime")
-		elif OS.get_name() == "iOS":
-			DirAccess.make_dir_absolute("user://Documents")
-		_display_corner_radii = _get_corner_radius()
-		_dispalay_cutout_margins = _get_cutout_margins()
+signal long_presed(at : Vector2)
+var long_press_pos : Vector2
+var long_press_timer : Timer
+var _is_pressed : bool = false
 
 var _touch_start : int = -1
 
@@ -36,23 +33,48 @@ var last_touch_duration_msec : int = -1
 var time_since_touch_down : int = -1:
 	get: return Time.get_ticks_msec() - _touch_start
 
-func emulate_right_click(at : Vector2) -> void:
-	var ev : InputEventMouseButton = InputEventMouseButton.new()
-	ev.button_index = MOUSE_BUTTON_RIGHT
-	ev.pressed = true
-	ev.position = at
-	get_tree().root.get_viewport().push_input(ev)
-	ev.pressed = false
-	get_tree().root.get_viewport().push_input(ev)
+func _ready() -> void:
+	if not DisplayServer.is_touchscreen_available():
+		set_process_input(false)
+	else:
+		if OS.get_name() == "Android":
+			android_runtime = Engine.get_singleton("AndroidRuntime")
+		elif OS.get_name() == "iOS":
+			DirAccess.make_dir_absolute("user://Documents")
+			setup_long_press_timer()
+		_display_corner_radii = _get_corner_radius()
+		_dispalay_cutout_margins = _get_cutout_margins()
+
+func setup_long_press_timer() -> void:
+	long_press_timer = Timer.new()
+	long_press_timer.autostart = false
+	long_press_timer.wait_time = LONG_PRESS_DURATION
+	long_press_timer.one_shot = true
+	long_press_timer.timeout.connect(long_pressed)
+	add_child(long_press_timer)
+
+func long_pressed() -> void:
+	long_presed.emit(long_press_pos)
 
 func _input(event : InputEvent) -> void:
 	if event is InputEventScreenTouch:
-		if event.long_press:
-			emulate_right_click(event.position)
+		if event.index != 0:
+			long_press_timer.stop()
 		if event.pressed:
+			if event.index == 0:
+				_is_pressed = true
+				long_press_timer.start()
+				long_press_pos = event.position
 			_touch_start = Time.get_ticks_msec()
 		elif not event.pressed:
+			_is_pressed = false
+			long_press_timer.stop()
 			last_touch_duration_msec = Time.get_ticks_msec() - _touch_start
+	elif event is InputEventScreenDrag:
+		if _is_pressed and event.index == 0:
+			if event.position.distance_to(long_press_pos) > LONG_PRESS_MOVEMENT_THRESHOLD:
+				long_press_timer.stop()
+				_is_pressed = false
 
 func _notification(what : int) -> void:
 	match what:
