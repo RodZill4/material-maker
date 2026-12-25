@@ -34,8 +34,19 @@ var last_touch_duration_msec : int = -1
 var time_since_touch_down : int = -1:
 	get: return Time.get_ticks_msec() - _touch_start
 
+func emulate_right_click(at : Vector2) -> void:
+	var ev : InputEventMouseButton = InputEventMouseButton.new()
+	ev.button_index = MOUSE_BUTTON_RIGHT
+	ev.pressed = true
+	ev.position = at
+	get_viewport().push_input(ev)
+	ev.pressed = false
+	get_viewport().push_input(ev)
+
 func _input(event : InputEvent) -> void:
 	if event is InputEventScreenTouch:
+		if event.long_press:
+			emulate_right_click(event.position)
 		if event.pressed:
 			_touch_start = Time.get_ticks_msec()
 		elif not event.pressed:

@@ -333,7 +333,6 @@ left_click={
 
 [input_devices]
 
-pointing/android/enable_long_press_as_right_click=true
 pointing/android/enable_pan_and_scale_gestures=true
 pointing/ios/enable_pan_and_scale_gestures=true
 
@@ -359,6 +358,7 @@ limits/debugger/max_chars_per_second=204800000
 
 [rendering]
 
+rendering_device/driver.ios="vulkan"
 rendering_device/driver.macos="vulkan"
 textures/vram_compression/import_s3tc_bptc=true
 textures/vram_compression/import_etc2_astc=true
