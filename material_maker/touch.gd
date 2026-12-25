@@ -22,6 +22,8 @@ func _ready() -> void:
 	else:
 		if OS.get_name() == "Android":
 			android_runtime = Engine.get_singleton("AndroidRuntime")
+		elif OS.get_name() == "iOS":
+			DirAccess.make_dir_absolute("user://Documents")
 		_display_corner_radii = _get_corner_radius()
 		_dispalay_cutout_margins = _get_cutout_margins()
 
@@ -39,9 +41,9 @@ func emulate_right_click(at : Vector2) -> void:
 	ev.button_index = MOUSE_BUTTON_RIGHT
 	ev.pressed = true
 	ev.position = at
-	get_viewport().push_input(ev)
+	get_tree().root.get_viewport().push_input(ev)
 	ev.pressed = false
-	get_viewport().push_input(ev)
+	get_tree().root.get_viewport().push_input(ev)
 
 func _input(event : InputEvent) -> void:
 	if event is InputEventScreenTouch:
