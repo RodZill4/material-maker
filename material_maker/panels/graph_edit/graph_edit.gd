@@ -375,15 +375,16 @@ func _gui_input(event : InputEvent) -> void:
 			lasso_points.clear()
 			queue_redraw()
 	elif event is InputEventScreenTouch:
-		if not event.pressed:
+		if not event.pressed and not event.canceled:
 			if mm_touch.last_touch_duration_msec < 150:
 				cut_drag_finished.emit()
 				valid_drag_cut_entry = false
-			if mm_touch.last_touch_duration_msec < 70:
 				if event.index == 1:
 					mm_globals.main_window.edit_undo()
 				elif event.index == 2:
 					mm_globals.main_window.edit_redo()
+				elif event.index == 3:
+					mm_globals.main_window.toggle_side_panels()
 			elif valid_drag_cut_entry and event.index == 0:
 				do_cut_drag()
 				valid_drag_cut_entry = false
@@ -2128,8 +2129,12 @@ func do_cut_drag() -> void:
 	queue_redraw()
 	cut_drag_finished.emit()
 
+#region mobile specific
+
 func touch_long_pressed(pos : Vector2) -> void:
 	var node_selcted : Array = get_selected_nodes()
 	if not node_selcted.size() and get_global_rect().has_point(pos):
 		node_popup.position = pos
 		node_popup.show_popup()
+
+#endregion
