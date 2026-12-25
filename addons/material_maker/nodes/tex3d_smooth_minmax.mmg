@@ -24,7 +24,7 @@
 		"inputs": [
 			{
 				"default": "$default_in1",
-				"label": "2:A",
+				"label": "2:",
 				"longdesc": "The A operand",
 				"name": "in1",
 				"shortdesc": "A",
@@ -32,7 +32,7 @@
 			},
 			{
 				"default": "$default_in2",
-				"label": "B",
+				"label": "",
 				"longdesc": "The B operand",
 				"name": "in2",
 				"shortdesc": "B",
@@ -96,7 +96,7 @@
 			{
 				"control": "None",
 				"default": 0.0,
-				"label": "",
+				"label": "Smooth",
 				"longdesc": "The smoothness of the operation",
 				"max": 1.0,
 				"min": 0.0,
