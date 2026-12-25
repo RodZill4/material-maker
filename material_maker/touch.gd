@@ -19,7 +19,9 @@ const LONG_PRESS_DURATION : float = 0.35
 ## Emitted when back button is pressed on Android.
 signal back_pressed()
 
+## Emitted when a long press is triggered.
 signal long_presed(at : Vector2)
+
 var long_press_pos : Vector2
 var long_press_timer : Timer
 var _is_pressed : bool = false
@@ -41,20 +43,14 @@ func _ready() -> void:
 			android_runtime = Engine.get_singleton("AndroidRuntime")
 		elif OS.get_name() == "iOS":
 			DirAccess.make_dir_absolute("user://Documents")
-			setup_long_press_timer()
+			long_press_timer = Timer.new()
+			long_press_timer.autostart = false
+			long_press_timer.one_shot = true
+			long_press_timer.wait_time = LONG_PRESS_DURATION
+			long_press_timer.timeout.connect(touch_long_pressed)
+			add_child(long_press_timer)
 		_display_corner_radii = _get_corner_radius()
 		_dispalay_cutout_margins = _get_cutout_margins()
-
-func setup_long_press_timer() -> void:
-	long_press_timer = Timer.new()
-	long_press_timer.autostart = false
-	long_press_timer.wait_time = LONG_PRESS_DURATION
-	long_press_timer.one_shot = true
-	long_press_timer.timeout.connect(long_pressed)
-	add_child(long_press_timer)
-
-func long_pressed() -> void:
-	long_presed.emit(long_press_pos)
 
 func _input(event : InputEvent) -> void:
 	if event is InputEventScreenTouch:
@@ -105,6 +101,9 @@ func _notification(what : int) -> void:
 
 				# exit app when no other dialogs are shown
 				main_window.quit()
+
+func touch_long_pressed() -> void:
+	long_presed.emit(long_press_pos)
 
 ## Get display corner radius per corner.
 func corner_radius(corner : Corner, scale : float = mm_globals.get_ui_scale()) -> int:
