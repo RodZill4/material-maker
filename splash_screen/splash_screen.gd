@@ -101,7 +101,7 @@ const ACTIVITY_MESSAGES : Array[String] = [
 ]
 
 func _enter_tree():
-	if OS.get_name() == "Android":
+	if OS.get_name() in ["Android", "iOS"]:
 		android_filter_splash_screens()
 	var date : Dictionary = Time.get_date_dict_from_system()
 	var date_int : int = date.month*33+date.day
@@ -329,7 +329,7 @@ func android_filter_splash_screens() -> void:
 	# filter animated shaders
 	var filtered_backgrounds : Array[Dictionary]
 	for group in splash_backgrounds:
-		var entries : Array[Dictionary] = []
+		var entries : Array[Dictionary]
 		if group.has("entries"):
 			for e in group.entries:
 				if e.file.get_extension() == "png":
