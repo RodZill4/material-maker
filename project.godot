@@ -63,6 +63,7 @@ window/size/window_height_override=1
 window/subwindows/embed_subwindows=false
 window/per_pixel_transparency/allowed=true
 window/handheld/orientation.Android="sensor_landscape"
+display_server/driver.linuxbsd="wayland"
 
 [editor]
 
