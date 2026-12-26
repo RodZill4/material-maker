@@ -2,21 +2,22 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://by6042vpo6i1o"
-path="res://.godot/imported/epping_forest_01_1k.hdr-deb5d85b1c0b655387fa44d4d061848a.ctex"
+uid="uid://bn2cihquqao8s"
+path="res://.godot/imported/1024-dark.png-c6099dfe995bce130b901a853f30eb47.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://material_maker/environments/hdris/epping_forest_01_1k.hdr"
-dest_files=["res://.godot/imported/epping_forest_01_1k.hdr-deb5d85b1c0b655387fa44d4d061848a.ctex"]
+source_file="res://no_export/ios/1024-dark.png"
+dest_files=["res://.godot/imported/1024-dark.png-c6099dfe995bce130b901a853f30eb47.ctex"]
 
 [params]
 
 compress/mode=0
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -25,6 +26,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0
