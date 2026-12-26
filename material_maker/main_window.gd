@@ -69,7 +69,7 @@ const MENU : Array[Dictionary] = [
 	{ menu="File/Export material", submenu="export_material", not_in_ports=["HTML5"] },
 	{ menu="File/-" },
 	{ menu="File/Close", command="close_project", shortcut="Control+Shift+Q" },
-	{ menu="File/Quit", command="quit", shortcut="Control+Q", not_in_ports=["HTML5"] },
+	{ menu="File/Quit", command="quit", shortcut="Control+Q", not_in_ports=["HTML5", "iOS"] },
 
 	{ menu="Edit/Undo", command="edit_undo", shortcut="Control+Z" },
 	{ menu="Edit/Redo", command="edit_redo", shortcut="Control+Shift+Z" },
@@ -153,7 +153,7 @@ func _ready() -> void:
 	mm_globals.preferences_updated.connect(on_config_changed)
 	on_config_changed()
 
-	if OS.get_name() != "Android":
+	if OS.get_name() not in ["Android", "iOS"]:
 		# Set a minimum window size to prevent UI elements from collapsing on each other.
 		get_window().min_size = Vector2(1024, 600)
 
