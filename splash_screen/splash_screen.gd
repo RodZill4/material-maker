@@ -130,7 +130,7 @@ func _enter_tree():
 	var window : Window = get_window()
 	var ui_scale : int = _ui_scale()
 	window.content_scale_factor = ui_scale
-	if OS.get_name() == "Android":
+	if OS.get_name() in ["Android", "iOS"]:
 		android_setup_margins()
 		android_setup_artwork_details_size()
 		$SplashScreen.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
@@ -310,8 +310,8 @@ func android_setup_margins() -> void:
 	var logo : NinePatchRect = $SplashScreen/TextureRect
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
-	var safe_margin_left : int = mm_touch.calc_margins(SIDE_LEFT, scale_fac)
-	var safe_margin_right : int = mm_touch.calc_margins(SIDE_RIGHT, scale_fac)
+	var safe_margin_left : int = mm_touch.calc_margins(SIDE_LEFT, scale_fac) + 12
+	var safe_margin_right : int = mm_touch.calc_margins(SIDE_RIGHT, scale_fac) + 12
 
 	# url / artwork details margins
 	$MarginContainer.add_theme_constant_override("margin_left", safe_margin_left)
