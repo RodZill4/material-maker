@@ -7,7 +7,7 @@ extends Window
 const CONTRIBUTORS = [
 	{ icon="res://material_maker/icons/godot_logo.svg", contribution="99% of Material Maker's code is the awesome Godot Engine GODOT_VERSION", url="https://godotengine.org/" },
 	{ name="Rodolphe Suescun", contribution="Lead developer", url="https://github.com/RodZill4/material-maker/commits/master/?author=RodZill4" },
-	{ name="williamchange", contribution="Many UI updates, many nodes (including Seven/Sixteen Segment Display, Roman numerals, Japanese Glyphs and Triangle Voronoi) and node updates", url="https://github.com/RodZill4/material-maker/commits/master/?author=williamchange" },
+	{ name="williamchange", contribution="General UI improvements and additions(layout presets, custom theme, connection styles etc.), graph performance optimizations, shader/utility nodes(including aperture, segment displays, japanese glyphs etc.) and various bug fixes", url="https://github.com/RodZill4/material-maker/commits/master/?author=williamchange" },
 	{ name="Jowan-Spooner", contribution="UI redesign", url="https://github.com/RodZill4/material-maker/commits/master/?author=Jowan-Spooner" },
 	{ name="NotArme", contribution="Many improvements and bug fixes", url="https://github.com/RodZill4/material-maker/commits/master/?author=NotArme" },
 	{ name="Thibaud Goiffon", contribution="Website design", url="https://github.com/gtibo" },
@@ -102,23 +102,27 @@ const PATRONS2 = [
 
 func _ready() -> void:
 	content_scale_factor = mm_globals.ui_scale_factor()
-	min_size = Vector2(600, 500) * content_scale_factor
+	min_size = size * content_scale_factor
 	if Engine.is_editor_hint():
 		application_name_label.text = "Material Maker"
 	else:
 		application_name_label.text = ProjectSettings.get_setting("application/config/name")+" v"+ProjectSettings.get_setting("application/config/actual_release")
-	
+
 	if mm_steam.steam_api == null:
 		$HBoxContainer/MarginContainer/SocialNetworks/ItchIo.visible = true
 		$HBoxContainer/MarginContainer/SocialNetworks/Patreon.visible = true
-	
+
 	# Contributors list
 	var label : Label
 	for c in CONTRIBUTORS:
 		var name_control : Control
 		if c.has("name"):
 			label = Label.new()
+			label.add_theme_font_override("font",
+					preload("res://material_maker/theme/font_rubik/Rubik-416.ttf"))
+			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 			label.text = c.name
+			label.size_flags_horizontal = Control.SIZE_SHRINK_END
 			name_control = label
 		elif c.has("icon"):
 			var icon : TextureRect = TextureRect.new()
@@ -158,11 +162,10 @@ func _name_control_gui_input(event : InputEvent, url : String) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		open_url(url)
 
-
-func open_url(url) -> void:
+func open_url(url : String) -> void:
 	OS.shell_open(url)
 
-func _notification(what: int) -> void:
+func _notification(what : int) -> void:
 	match what:
 		NOTIFICATION_THEME_CHANGED:
 			var is_light_theme : bool = ThemeUtils.is_light_theme()
