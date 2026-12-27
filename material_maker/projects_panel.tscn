@@ -44,7 +44,7 @@ keycode = 93
 [sub_resource type="Shortcut" id="Shortcut_7tisq"]
 events = [SubResource("InputEventKey_lbgjg")]
 
-[node name="ProjectsPanel" type="Control" unique_id=465748478]
+[node name="ProjectsPanel" type="Control" unique_id=235293066]
 custom_minimum_size = Vector2(100, 100)
 clip_contents = true
 layout_mode = 3
@@ -303,7 +303,6 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "Direct Connections"
-tooltip_auto_translate_mode = 2
 toggle_mode = true
 button_group = ExtResource("10_lbgjg")
 shortcut = SubResource("Shortcut_7tisq")
@@ -317,7 +316,6 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "Bezier Connections"
-tooltip_auto_translate_mode = 2
 toggle_mode = true
 button_pressed = true
 button_group = ExtResource("10_lbgjg")
@@ -332,7 +330,6 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "Rounded Connections"
-tooltip_auto_translate_mode = 2
 toggle_mode = true
 button_group = ExtResource("10_lbgjg")
 shortcut = SubResource("Shortcut_7tisq")
@@ -346,7 +343,6 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "Manhattan Connections"
-tooltip_auto_translate_mode = 2
 toggle_mode = true
 button_group = ExtResource("10_lbgjg")
 shortcut = SubResource("Shortcut_7tisq")
@@ -360,7 +356,6 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "Diagonal Connections"
-tooltip_auto_translate_mode = 2
 toggle_mode = true
 button_group = ExtResource("10_lbgjg")
 shortcut = SubResource("Shortcut_7tisq")
@@ -377,7 +372,7 @@ layout_mode = 2
 
 [node name="ThicknessLabel" type="Label" parent="MenuBar/HBox/MainGraphMenuBar/HBox/ViewMenu/ViewMenuPanel/VBoxContainer/VBoxContainer2/Thickness" unique_id=793957288]
 layout_mode = 2
-text = "Thickness"
+text = "Line Radius"
 
 [node name="LineThickness" parent="MenuBar/HBox/MainGraphMenuBar/HBox/ViewMenu/ViewMenuPanel/VBoxContainer/VBoxContainer2/Thickness" unique_id=169004674 instance=ExtResource("8_1w3oe")]
 unique_name_in_owner = true
