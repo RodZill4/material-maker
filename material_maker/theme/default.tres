@@ -1111,50 +1111,6 @@ corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 corner_detail = 4
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8sgsn"]
-content_margin_left = 3.0
-content_margin_top = 3.0
-content_margin_right = 3.0
-content_margin_bottom = 3.0
-bg_color = Color(0.266667, 0.278431, 0.301961, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kx6bo"]
-content_margin_left = 3.0
-content_margin_top = 3.0
-content_margin_right = 3.0
-content_margin_bottom = 3.0
-bg_color = Color(0.168627, 0.176471, 0.192157, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_re015"]
-content_margin_left = 3.0
-content_margin_top = 3.0
-content_margin_right = 3.0
-content_margin_bottom = 3.0
-bg_color = Color(0.266667, 0.278431, 0.301961, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6dsbu"]
-content_margin_left = 3.0
-content_margin_top = 3.0
-content_margin_right = 3.0
-content_margin_bottom = 3.0
-bg_color = Color(0.168627, 0.176471, 0.192157, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_1wpt7"]
 atlas = ExtResource("1_s43fy")
 region = Rect2(48, 0, 16, 16)
@@ -1634,18 +1590,6 @@ ProgressBar/styles/background = SubResource("StyleBoxFlat_vqfa7")
 ProgressBar/styles/fill = SubResource("StyleBoxFlat_ngrf6")
 RichTextLabel/colors/default_color = Color(1, 1, 1, 1)
 ScrollContainer/constants/scrollbar_h_separation = 8
-SpinBox/colors/down_disabled_icon_modulate = Color(0.875, 0.875, 0.875, 0.5)
-SpinBox/colors/down_hover_icon_modulate = Color(1, 1, 1, 1)
-SpinBox/colors/down_icon_modulate = Color(1, 1, 1, 1)
-SpinBox/colors/down_pressed_icon_modulate = Color(1, 1, 1, 1)
-SpinBox/colors/up_disabled_icon_modulate = Color(0.875, 0.875, 0.875, 0.5)
-SpinBox/colors/up_hover_icon_modulate = Color(1, 1, 1, 1)
-SpinBox/colors/up_icon_modulate = Color(1, 1, 1, 1)
-SpinBox/colors/up_pressed_icon_modulate = Color(1, 1, 1, 1)
-SpinBox/styles/down_background_hovered = SubResource("StyleBoxFlat_8sgsn")
-SpinBox/styles/down_background_pressed = SubResource("StyleBoxFlat_kx6bo")
-SpinBox/styles/up_background_hovered = SubResource("StyleBoxFlat_re015")
-SpinBox/styles/up_background_pressed = SubResource("StyleBoxFlat_6dsbu")
 TabBar/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
 TabBar/colors/font_hovered_color = Color(0.95, 0.95, 0.95, 1)
 TabBar/colors/font_selected_color = Color(0.95, 0.95, 0.95, 1)
