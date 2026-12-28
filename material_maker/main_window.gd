@@ -307,11 +307,11 @@ func on_config_changed() -> void:
 		if OS.get_name() == "macOS":
 			mm_globals.main_window.update_menus()
 
-	var ui_scale = mm_globals.get_config("ui_scale")
-	if ui_scale <= 0:
+	var ui_scale : float = mm_globals.get_config("ui_scale")
+	if is_zero_approx(ui_scale):
 		# If scale is set to 0 (auto), scale everything if the display requires it (crude hiDPI support).
 		# This prevents UI elements from being too small on hiDPI displays.
-		ui_scale = 2 if DisplayServer.screen_get_dpi() >= 192 and DisplayServer.screen_get_size().x >= 2048 else 1
+		ui_scale = DisplayServer.screen_get_scale()
 	get_viewport().content_scale_factor = ui_scale
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	position = Vector2i(0, 0)

@@ -125,7 +125,7 @@ func _enter_tree():
 					break
 	set_screen(screen)
 	var window : Window = get_window()
-	var ui_scale : int = 2 if DisplayServer.screen_get_dpi() >= 192 and DisplayServer.screen_get_size().x >= 2048 else 1
+	var ui_scale : float = DisplayServer.screen_get_scale()
 	window.content_scale_factor = ui_scale
 	window.size = ui_scale * size
 	window.move_to_center()
