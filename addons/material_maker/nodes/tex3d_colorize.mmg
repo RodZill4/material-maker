@@ -5,6 +5,7 @@
 		"y": 0
 	},
 	"parameters": {
+		"clamp": false,
 		"g": {
 			"interpolation": 1,
 			"points": [
@@ -28,7 +29,11 @@
 	},
 	"seed_int": 0,
 	"shader_model": {
-		"code": "",
+		"code": [
+			"vec3 $(name_uv)_clamp_false = $g(dot($in($uv), vec3(1.0))/3.0).rgb;",
+			"vec3 $(name_uv)_clamp_true = clamp($(name_uv)_clamp_false, vec3(0.0), vec3(1.0));",
+			""
+		],
 		"global": "",
 		"inputs": [
 			{
@@ -47,11 +52,19 @@
 			{
 				"longdesc": "The remapped color 3D texture ",
 				"shortdesc": "Output",
-				"tex3d": "$g(dot($in($uv), vec3(1.0))/3.0).rgb",
+				"tex3d": "$(name_uv)_clamp_$clamp",
 				"type": "tex3d"
 			}
 		],
 		"parameters": [
+			{
+				"default": false,
+				"label": "Clamp",
+				"longdesc": "The result is clamped to [0, 1] if this option is checked",
+				"name": "clamp",
+				"shortdesc": "Clamp",
+				"type": "boolean"
+			},
 			{
 				"default": {
 					"interpolation": 1,

@@ -5,6 +5,7 @@
 		"y": 0
 	},
 	"parameters": {
+		"clamp": false,
 		"gradient": {
 			"interpolation": 1,
 			"points": [
@@ -30,7 +31,11 @@
 	},
 	"seed_int": 0,
 	"shader_model": {
-		"code": "",
+		"code": [
+			"vec4 $(name_uv)_clamp_false = $gradient($mirror ? 2.0*(0.5-abs(fract($repeat*0.15915494309*atan($uv.y-0.5, $uv.x-0.5))-0.5)) : fract($repeat*0.15915494309*atan($uv.y-0.5, $uv.x-0.5)));",
+			"vec4 $(name_uv)_clamp_true = clamp($(name_uv)_clamp_false, vec4(0.0), vec4(1.0));",
+			""
+		],
 		"global": "",
 		"inputs": [],
 		"instance": "",
@@ -38,7 +43,7 @@
 		"outputs": [
 			{
 				"longdesc": "Number of repetitions of the gradient",
-				"rgba": "$gradient($mirror ? 2.0*(0.5-abs(fract($repeat*0.15915494309*atan($uv.y-0.5, $uv.x-0.5))-0.5)) : fract($repeat*0.15915494309*atan($uv.y-0.5, $uv.x-0.5)))",
+				"rgba": "$(name_uv)_clamp_$clamp",
 				"shortdesc": "Repeat",
 				"type": "rgba"
 			}
@@ -62,6 +67,14 @@
 				"longdesc": "Mirrors the gradient",
 				"name": "mirror",
 				"shortdesc": "Mirror",
+				"type": "boolean"
+			},
+			{
+				"default": false,
+				"label": "Clamp",
+				"longdesc": "The result is clamped to [0, 1] if this option is checked",
+				"name": "clamp",
+				"shortdesc": "Clamp",
 				"type": "boolean"
 			},
 			{

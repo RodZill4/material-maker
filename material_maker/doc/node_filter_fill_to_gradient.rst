@@ -25,6 +25,8 @@ The **Fill to Gradient** node accepts the following parameters:
 
 * The *Gradient*
 
+* *Clamp* restricts the result to the [0, 1] range.
+
 * The *Mode* defines how the gradient is spread out on each area (strectch or square).
 
 * *Layers* defines how many layers of the gradient will be applied to each fill area, blended with the min function (darken).
