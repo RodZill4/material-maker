@@ -5,6 +5,7 @@
 		"y": 0
 	},
 	"parameters": {
+		"clamp": false,
 		"grad": {
 			"interpolation": 1,
 			"points": [
@@ -33,7 +34,11 @@
 	},
 	"seed_int": 1047048602,
 	"shader_model": {
-		"code": "",
+		"code": [
+			"vec4 $(name_uv)_clamp_false = $(name)_multiple_gradients($uv);",
+			"vec4 $(name_uv)_clamp_true = clamp($(name_uv)_clamp_false, vec4(0.0), vec4(1.0));",
+			""
+		],
 		"global": [
 			"vec2 gradient_uv(vec2 uv, float rotate, float rnd_rotate, float rnd_offset, vec2 seed) {",
 			"\tseed = rand2(seed);",
@@ -85,12 +90,20 @@
 		"outputs": [
 			{
 				"longdesc": "The generated gradient output",
-				"rgba": "$(name)_multiple_gradients($uv)",
+				"rgba": "$(name_uv)_clamp_$clamp",
 				"shortdesc": "Output",
 				"type": "rgba"
 			}
 		],
 		"parameters": [
+			{
+				"default": false,
+				"label": "Clamp",
+				"longdesc": "The result is clamped to [0, 1] if this option is checked",
+				"name": "clamp",
+				"shortdesc": "Clamp",
+				"type": "boolean"
+			},
 			{
 				"default": {
 					"interpolation": 1,

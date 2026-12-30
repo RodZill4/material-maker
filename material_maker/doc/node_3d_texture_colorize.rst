@@ -21,8 +21,11 @@ The **Colorize** node provides a single color 3D texture.
 Parameters
 ..........
 
-The **Colorize** node has a single parameter that defines the gradient to be applied to
-the input texture.
+The **Colorize** node accepts the following parameters:
+
+* **Clamp** which restricts the result to the [0, 1] range
+
+* The **Gradient** to be applied to the input texture
 
 Example images
 ..............

@@ -32,6 +32,8 @@ The **Gradient** nodes accept the following parameters:
 
 * **Mirror** which mirrors the **Gradient**
 
+* **Clamp** which restricts the result to the [0, 1] range
+
 * The **Gradient**
 
 Example images
