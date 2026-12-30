@@ -74,6 +74,7 @@ const BACKGROUNDS : Array[Dictionary] = [
 		{ file="wild_wits_crown_gambit_7.png" },
 		{ file="wild_wits_crown_gambit_8.png" },
 	] },
+	{ title="Alien Display", author="unfa", file="unfa_alien_display.tres" },
 ]
 
 const GREETING_MESSAGES : Array[String] = [
