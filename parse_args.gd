@@ -93,6 +93,10 @@ func export_files(files, output_dir, target, target_file, image_size) -> void:
 			gen.queue_free()
 	if not export_list.is_empty():
 		print(",\n".join(export_list))
+	# Release export templates wait for the rendering thread on exit. The editor
+	# binary used for source runs force-stops it, so CLI export must shut the
+	# thread down or the packaged executable hangs after printing "Done".
+	await mm_renderer.stop_rendering_thread()
 	get_tree().quit()
 
 func _ready():
@@ -100,6 +104,13 @@ func _ready():
 	var args : PackedStringArray = OS.get_cmdline_args()
 	if ("--export" in args) or ("--export-material" in args):
 		print("Exporting...")
+		# mm_renderer creates its RenderingDevice on a worker thread and does not
+		# wait for it. Export compiles shaders on that device immediately, which
+		# crashes release builds if the device is still null.
+		if await mm_renderer.wait_for_rendering_device() == null:
+			show_error("ERROR: rendering device failed to initialize")
+			get_tree().quit(1)
+			return
 		var image_size : int = 2048
 		var dir : DirAccess = DirAccess.open(".")
 		print("Current dir: ", dir.get_current_dir())
