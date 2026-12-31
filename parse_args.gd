@@ -11,6 +11,10 @@ static func name_to_lower(s : String) -> String:
 	return s
 
 func export_files(files, output_dir, target, target_file, image_size) -> void:
+	# The local RenderingDevice is created asynchronously by the mm_renderer autoload.
+	# Wait for it before loading generators so compute shaders can be compiled.
+	while mm_renderer.rendering_device == null:
+		await get_tree().process_frame
 	var website_materials : Array = []
 	var export_list : PackedStringArray = PackedStringArray()
 	for f : String in files:
