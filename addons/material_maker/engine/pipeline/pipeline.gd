@@ -102,6 +102,9 @@ func clear():
 
 func do_compile_shader(rd : RenderingDevice, shader_text : Dictionary, replaces : Dictionary) -> RID:
 	var errors : bool = false
+	if rd == null:
+		push_error("Cannot compile shader: rendering device is not initialized")
+		return RID()
 	var src : RDShaderSource = RDShaderSource.new()
 	for k in shader_text.keys():
 		src["source_"+k] = mm_preprocessor.preprocess(shader_text[k], replaces)

@@ -179,6 +179,21 @@ func initialize_rendering_thread():
 	else:
 		create_rendering_device()
 
+# The local RenderingDevice is created on the rendering thread and is not ready
+# when autoloads finish _ready. Command-line export compiles compute shaders
+# immediately, so callers must wait until the device exists.
+func wait_for_rendering_device(timeout_ms : int = 30000) -> RenderingDevice:
+	var wait_start : int = Time.get_ticks_msec()
+	while rendering_device == null:
+		if Time.get_ticks_msec() - wait_start >= timeout_ms:
+			push_error("Timed out waiting for the rendering device")
+			return null
+		var scene_tree : SceneTree = get_tree()
+		if scene_tree == null:
+			return null
+		await scene_tree.process_frame
+	return rendering_device
+
 func stop_rendering_thread():
 	if render_in_separate_thread:
 		await thread_run(destroy_rendering_device, [])
